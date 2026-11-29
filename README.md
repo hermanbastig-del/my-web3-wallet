@@ -1,9 +1,9 @@
 # Nova Wallet (iOS prototype v0.2)
 
-The complete Windows/Expo starter package is stored in this folder as `Nova_Wallet_EinKlick_Windows.zip`.
+The Windows/Expo project bundle is committed at [nova-wallet/Nova_Wallet_EinKlick_Windows.zip](nova-wallet/Nova_Wallet_EinKlick_Windows.zip).
 
 ## Start on Windows
-1. Download and extract the ZIP archive.
+1. Download the ZIP archive from the link above and extract it.
 2. Open the extracted `Nova_Wallet` directory.
 3. Run `NOVA_WALLET_STARTEN.bat`.
 4. When the Expo QR code appears, scan it with Expo Go on an iPhone. Both devices must be on the same Wi-Fi network.
