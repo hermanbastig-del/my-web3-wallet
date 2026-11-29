@@ -1,20 +1,34 @@
-# Nova Wallet (iOS prototype v0.2)
+# NOVA WALLET — iOS test build v0.4.0
 
-The Windows/Expo project bundle is committed at [nova-wallet/Nova_Wallet_EinKlick_Windows.zip](nova-wallet/Nova_Wallet_EinKlick_Windows.zip).
+This branch contains the NOVA WALLET v0.4.0 test package. It is a non-custodial EVM wallet prototype for iOS, built with React Native, Expo SDK 58 and ethers v6.
 
-## Start on Windows
-1. Download the ZIP archive from the link above and extract it.
-2. Open the extracted `Nova_Wallet` directory.
-3. Run `NOVA_WALLET_STARTEN.bat`.
-4. When the Expo QR code appears, scan it with Expo Go on an iPhone. Both devices must be on the same Wi-Fi network.
+## No registration / no KYC
+- No in-app account, email registration, identity form or KYC workflow.
+- A fresh app installation locally generates a new unique 12-word BIP-39 recovery phrase using the platform cryptographic random generator.
+- The phrase is shown for offline backup; the user confirms one randomly chosen word before the wallet is saved.
+- Normal restarts use the saved wallet. The app does not generate a new wallet every time it opens.
+- iOS Keychain items can survive app removal; an app-data marker detects a fresh install, and an old Keychain wallet is replaced only after the new phrase is backed up and confirmed. Back up any previous wallet before uninstalling.
 
-Install Node.js LTS first: https://nodejs.org/
+## Included
+- Ethereum, BNB Smart Chain and Polygon native balances.
+- Native asset price/24-hour change display.
+- Manual ERC-20 token import, balance reads and transfers.
+- Receive address/QR, send review and local sent-transaction history.
+- SecureStore storage, biometric protection where supported, lock/unlock and recovery phrase display.
+- Windows Expo launcher and EAS iOS preview build script.
+- Privacy/security notes, tests and GitHub Actions validation workflow.
 
-## Build a standalone iOS app
-Run `build_ios_preview.bat` after configuring an Expo/EAS account. Apple signing and an eligible Apple developer setup may be required.
+## Download and test
+The complete project archive is committed at:
+[`releases/Nova_Wallet_v0.4.0_Test.zip`](releases/Nova_Wallet_v0.4.0_Test.zip)
 
-## Prototype scope
-Wallet creation/import, local secure-store integration, native balances on Ethereum/BNB Smart Chain/Polygon, CoinGecko price display, native transfers, receive QR code and basic portfolio tabs.
+On Windows: install Node.js 22.13 or newer, extract the ZIP and run `Nova_Wallet/NOVA_WALLET_STARTEN.bat`. Scan the QR code with Expo Go on your iPhone (same Wi-Fi).
 
-## Important limitations
-This is an unaudited prototype, not production-ready wallet software. Do not store meaningful funds or enter the recovery phrase of a valuable wallet. ERC-20/BEP-20 balances, swaps, dApp connectivity, hardware wallets, fiat on-ramp, and durable transaction history are not implemented.
+For a standalone iOS preview, run `build_ios_preview.bat` and sign in to Expo/EAS. Apple signing may be required.
+
+## Test status and limitations
+The App.js JSX/JavaScript transpile check passed and five onboarding contract tests passed in the authoring environment. Full npm dependency installation timed out here; a complete Expo dependency install, Expo Doctor, native iOS build and physical-device test have **not** been completed. GitHub Actions is configured to run the full checks after push.
+
+This is an unaudited test prototype, not production-ready wallet software. Use only valueless test wallets; do not deposit funds of value. No independent key-management audit or penetration test has been completed. No swaps, bridges, dApp browser/WalletConnect, hardware-wallet integration, fiat on-ramp, NFT gallery, full on-chain transaction indexing or phishing detection are included.
+
+See [SECURITY.md](nova-wallet-v0.4.0/SECURITY.md), [PRIVACY.md](nova-wallet-v0.4.0/PRIVACY.md) and the README inside the ZIP for more detail.
