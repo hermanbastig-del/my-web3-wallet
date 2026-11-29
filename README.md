@@ -10,10 +10,13 @@ NOVA WALLET is a non-custodial iOS wallet prototype built with React Native, Exp
 - iOS Keychain data may persist across uninstallations. The app detects a fresh install through app-local data and only replaces an old Keychain wallet after the new phrase has been backed up and confirmed. Back up any previous wallet before uninstalling.
 
 ## Current repository contents
-This GitHub branch currently contains project documentation and the earlier v0.2 starter archive at `nova-wallet/Nova_Wallet_EinKlick_Windows.zip`. **The v0.4.0 source ZIP has not yet been uploaded to this repository.** Download the separate v0.4.0 test ZIP from the ChatGPT conversation link provided by the project assistant.
+The complete v0.4.0 test project archive is now stored in this branch at:
+`nova-wallet/releases/Nova_Wallet_v0.4.0_Test.zip`
+
+The archive contains the app source, Expo configuration, Windows start/setup scripts, German instructions, privacy/security notes, tests and the GitHub Actions validation workflow. The earlier v0.2 starter archive remains at `nova-wallet/Nova_Wallet_EinKlick_Windows.zip`.
 
 ## Start the v0.4.0 test package
-1. Download and extract `Nova_Wallet_v0.4.0_Test.zip`.
+1. Download `nova-wallet/releases/Nova_Wallet_v0.4.0_Test.zip` from this branch and extract it.
 2. Install Node.js 22.13 or newer from https://nodejs.org/.
 3. Run `Nova_Wallet/NOVA_WALLET_STARTEN.bat` on Windows.
 4. Scan the Expo QR code with Expo Go on an iPhone (both devices on the same Wi-Fi).
