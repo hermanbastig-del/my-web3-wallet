@@ -3,77 +3,117 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b1220">
-  <meta name="description" content="Verbinde deine Ethereum-Wallet über WalletConnect.">
-  <title>Wallet sicher verbinden</title>
-  <link rel="preconnect" href="https://esm.sh" crossorigin>
-  <link rel="preconnect" href="https://relay.walletconnect.com" crossorigin>
-  <link rel="modulepreload" href="https://esm.sh/@walletconnect/sign-client@2.26.0" crossorigin>
-  <link rel="modulepreload" href="https://esm.sh/qrcode@1.5.4" crossorigin>
-  <link rel="stylesheet" href="./style.css">
+  <meta name="theme-color" content="#0a1020">
+  <meta name="description" content="NEXA Digital Assets – Demo-Oberfläche für die Verwaltung digitaler Vermögenswerte.">
+  <title>NEXA | Digital Assets</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./investment.css">
 </head>
-<body>
-  <main class="shell">
-    <header class="topbar">
-      <a class="brand" href="./" aria-label="WalletConnect Startseite">
-        <span class="brand-mark" aria-hidden="true">W</span>
-        <span>WalletConnect</span>
-      </a>
-      <span class="read-only"><span class="dot"></span> Keine Transaktionen</span>
-    </header>
+<body class="marketing-page">
+  <div class="demo-ribbon"><span class="demo-pulse"></span> DEMO-PLATTFORM · KEINE ECHTEN EIN- ODER AUSZAHLUNGEN</div>
+  <header class="site-header">
+    <a class="logo" href="./" aria-label="NEXA Startseite"><span class="logo-mark">N</span><span>NEXA<span class="logo-light"> / DIGITAL ASSETS</span></span></a>
+    <nav class="main-nav" aria-label="Hauptnavigation">
+      <a href="#plattform">Plattform</a>
+      <a href="#ablauf">So funktioniert's</a>
+      <a href="#sicherheit">Sicherheit</a>
+    </nav>
+    <a class="header-cta" href="./konto.html">Demo-Konto <span>↗</span></a>
+  </header>
 
-    <section class="card" aria-labelledby="page-title">
-      <div class="eyebrow">ETHEREUM · EVM</div>
-      <h1 id="page-title">Wallet verbinden</h1>
-      <p class="lead">Nutze deine Trust-Wallet-Erweiterung oder verbinde dein Smartphone bequem per QR-Code.</p>
-
-      <ol class="steps" aria-label="Ablauf">
-        <li><span>1</span><span>Wallet wählen</span></li>
-        <li><span>2</span><span>In der Wallet bestätigen</span></li>
-        <li><span>3</span><span>Verbindung steht</span></li>
-      </ol>
-
-      <div class="consent-box">
-        <p>Für das Dashboard werden deine <strong>öffentliche Wallet-Adresse</strong>, das Netzwerk, die Verbindungsart und der Zeitpunkt gespeichert. Nur angemeldete Dashboard-Admins können die Einträge sehen; sie bleiben dort, bis ein Admin sie löscht.</p>
-        <label class="consent-label" for="dashboard-consent">
-          <input id="dashboard-consent" type="checkbox">
-          <span>Ich stimme zu, diese Verbindungsdaten im Dashboard zu speichern.</span>
-        </label>
+  <main>
+    <section class="hero section-wrap">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> DIGITAL ASSET EXPERIENCE</div>
+        <h1>Digitale Vermögenswerte.<br><span>Klar im Blick.</span></h1>
+        <p class="hero-lead">Eine moderne Oberfläche, um Krypto-Portfolios übersichtlich zu betrachten und Abläufe rund um Ein- und Auszahlungen nachvollziehbar zu gestalten.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="./konto.html">Demo-Konto öffnen <span>→</span></a>
+          <a class="button button-quiet" href="#plattform">Plattform entdecken</a>
+        </div>
+        <div class="hero-note"><span class="mini-check">✓</span> Transparente Demo · Keine Renditeversprechen · Kein echtes Kapital</div>
       </div>
 
-      <button id="connect" class="primary" type="button" disabled>
-        <span class="wallet-symbol" aria-hidden="true">◈</span>
-        <span id="connect-label">Wallet verbinden</span>
-        <span class="button-arrow" aria-hidden="true">→</span>
-      </button>
-      <p id="setup-message" class="setup-message" role="status">Dashboard wird eingerichtet.</p>
+      <div class="hero-visual" aria-label="Vorschau des Demo-Dashboards">
+        <div class="visual-glow"></div>
+        <div class="portfolio-card">
+          <div class="portfolio-top"><span>PORTFOLIO-ÜBERSICHT</span><span class="preview-tag">VORSCHAU</span></div>
+          <div class="portfolio-label">Demo-Gesamtwert</div>
+          <div class="portfolio-value">€ 0,00</div>
+          <div class="portfolio-change">Noch keine echten Vermögenswerte hinterlegt</div>
+          <div class="chart-area">
+            <svg viewBox="0 0 540 150" role="img" aria-label="Neutrale Beispielgrafik ohne Marktdaten">
+              <defs><linearGradient id="chartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#6ce2ce" stop-opacity=".24"/><stop offset="1" stop-color="#6ce2ce" stop-opacity="0"/></linearGradient></defs>
+              <path d="M0 112 C42 103 58 116 96 91 S155 90 186 79 S244 93 277 65 S331 77 363 53 S420 68 456 37 S505 47 540 20 L540 150 L0 150Z" fill="url(#chartFill)"/>
+              <path d="M0 112 C42 103 58 116 96 91 S155 90 186 79 S244 93 277 65 S331 77 363 53 S420 68 456 37 S505 47 540 20" fill="none" stroke="#70dfcd" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+            <div class="chart-foot"><span>VISUELLE PLATZHALTER-GRAFIK</span><span>KEINE LIVE-KURSE</span></div>
+          </div>
+          <div class="asset-preview">
+            <div class="asset-mini"><span class="coin coin-btc">₿</span><span><b>Bitcoin</b><small>BTC</small></span><strong>0,0000</strong></div>
+            <div class="asset-mini"><span class="coin coin-eth">◆</span><span><b>Ethereum</b><small>ETH</small></span><strong>0,0000</strong></div>
+            <div class="asset-mini"><span class="coin coin-sol">◎</span><span><b>Solana</b><small>SOL</small></span><strong>0,0000</strong></div>
+          </div>
+        </div>
+        <div class="float-chip chip-top"><span class="chip-icon">↗</span><span><b>Einzahlungen</b><small>Demo-Ablauf</small></span></div>
+        <div class="float-chip chip-bottom"><span class="chip-icon chip-outline">↙</span><span><b>Auszahlungen</b><small>Demo-Ablauf</small></span></div>
+      </div>
+    </section>
 
-      <section id="qr-area" class="qr-panel" hidden aria-live="polite">
-        <div class="panel-heading"><span class="loader" aria-hidden="true"></span><span>Mit WalletConnect verbinden</span></div>
-        <img id="qr" alt="WalletConnect-Verbindungs-QR-Code">
-        <p id="status" class="status" role="status">Verbindung wird vorbereitet …</p>
-        <a id="open-wallet" class="secondary" hidden rel="noopener noreferrer">In Trust Wallet öffnen</a>
-        <button id="copy" class="copy-link" type="button" disabled>Verbindungslink kopieren</button>
-      </section>
+    <section class="trust-strip">
+      <div><span class="strip-icon">◇</span><span>Übersicht statt Versprechen</span></div>
+      <div><span class="strip-icon">⌁</span><span>Nachvollziehbare Abläufe</span></div>
+      <div><span class="strip-icon">◈</span><span>Demo ohne Geldbewegung</span></div>
+    </section>
 
-      <section id="connected" class="connected" hidden aria-live="polite">
-        <div class="success-icon" aria-hidden="true">✓</div>
-        <div><h2>Wallet verbunden</h2><p id="connected-status" class="connected-status"></p></div>
-        <div class="address-label">ÖFFENTLICHE ADRESSE</div>
-        <p id="account" class="account"></p>
-        <p id="dashboard-sync-status" class="sync-status" aria-live="polite"></p>
-        <button id="disconnect" class="disconnect" type="button">Verbindung auf dieser Seite beenden</button>
-      </section>
+    <section id="plattform" class="section-wrap feature-section">
+      <div class="section-heading">
+        <div class="eyebrow"><span class="eyebrow-line"></span> DIE PLATTFORM</div>
+        <h2>Alles Wesentliche.<br><span>In einer Oberfläche.</span></h2>
+        <p>Das Frontend zeigt, wie ein Kundenbereich für digitale Vermögenswerte aufgebaut sein kann. Die Finanzfunktionen sind in dieser Vorschau noch nicht mit Zahlungs- oder Verwahrdiensten verbunden.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card"><span class="feature-icon">▦</span><h3>Portfolio im Überblick</h3><p>Eine zentrale Ansicht für Gesamtwert, Bestände und Aktivitäten – vorbereitet für verifizierte Kontodaten.</p><span class="feature-index">01 / DASHBOARD</span></article>
+        <article class="feature-card"><span class="feature-icon">＋</span><h3>Einzahlungsablauf</h3><p>Ein klarer, geführter Dialog für die Auswahl einer Einzahlungsmethode und die Eingabe eines Betrags.</p><span class="feature-index">02 / EINZAHLUNG</span></article>
+        <article class="feature-card"><span class="feature-icon">↗</span><h3>Auszahlungsablauf</h3><p>Ein separater Ablauf für Auszahlungsanfragen mit verständlichen Status- und Sicherheitsinformationen.</p><span class="feature-index">03 / AUSZAHLUNG</span></article>
+      </div>
+    </section>
 
-      <div id="error" class="error" role="alert" hidden></div>
+    <section id="ablauf" class="workflow-section">
+      <div class="section-wrap workflow-inner">
+        <div class="section-heading">
+          <div class="eyebrow"><span class="eyebrow-line"></span> DER ABLAUF</div>
+          <h2>Einfach verständlich.<br><span>Schritt für Schritt.</span></h2>
+        </div>
+        <div class="workflow-steps">
+          <div class="workflow-step"><span>01</span><div><h3>Kontoansicht öffnen</h3><p>Öffne das Demo-Konto und verschaffe dir einen Überblick über die Oberfläche.</p></div></div>
+          <div class="workflow-step"><span>02</span><div><h3>Aktion auswählen</h3><p>Starte den Einzahlungs- oder Auszahlungsdialog und sieh dir die vorgesehenen Eingabeschritte an.</p></div></div>
+          <div class="workflow-step"><span>03</span><div><h3>Integration ergänzen</h3><p>Für echte Geldbewegungen werden ein zugelassener Dienstleister, Backend, Prüfprozesse und rechtliche Freigaben benötigt.</p></div></div>
+        </div>
+      </div>
+    </section>
 
-      <aside class="security">
-        <span class="shield" aria-hidden="true">✓</span>
-        <p><strong>Deine Schlüssel bleiben bei dir.</strong> Diese Seite fragt niemals nach deiner Recovery Phrase oder deinem privaten Schlüssel. Es werden keine Signaturen angefordert und keine Transaktionen ausgeführt.</p>
-      </aside>
-      <footer><span>WalletConnect</span><span>Öffentliche Verbindungsdaten</span><a href="./dashboard.html">Admin-Dashboard</a></footer>
+    <section id="sicherheit" class="section-wrap security-section">
+      <div class="security-panel">
+        <div class="security-symbol">⌑</div>
+        <div><div class="eyebrow">SICHERHEIT & TRANSPARENZ</div><h2>Dein Vertrauen beginnt<br><span>mit klaren Informationen.</span></h2><p>Kryptowerte können stark schwanken. Ein Verlust des eingesetzten Kapitals ist möglich. Diese Demo verwahrt keine Kryptowerte, nimmt kein Geld entgegen und bietet keine Anlageberatung.</p><a href="./konto.html" class="text-link">Demo-Oberfläche ansehen <span>→</span></a></div>
+        <div class="security-side"><span>01</span><b>Keine Renditegarantie</b><small>Es werden keine festen oder garantierten Erträge behauptet.</small><span>02</span><b>Keine echte Zahlungsfunktion</b><small>In dieser Version werden keine Bank- oder Blockchain-Transaktionen ausgeführt.</small></div>
+      </div>
+    </section>
+
+    <section class="section-wrap final-cta">
+      <div><div class="eyebrow"><span class="eyebrow-line"></span> INTERAKTIVE VORSCHAU</div><h2>Entdecke das<br><span>Demo-Konto.</span></h2><p>Teste die Oberfläche für Einzahlungen und Auszahlungen – ohne echtes Geld und ohne Zahlungsdaten zu hinterlegen.</p></div>
+      <a class="button button-primary" href="./konto.html">Demo jetzt öffnen <span>→</span></a>
     </section>
   </main>
-  <script type="module" src="./src.js"></script>
+
+  <footer class="site-footer section-wrap">
+    <a class="logo" href="./"><span class="logo-mark">N</span><span>NEXA<span class="logo-light"> / DIGITAL ASSETS</span></span></a>
+    <p>Projektname und Gestaltung sind Platzhalter. Vor einem öffentlichen Produktivbetrieb müssen Betreiberangaben, Impressum, Datenschutz, Vertragsunterlagen und Risikohinweise fachlich geprüft und ergänzt werden.</p>
+    <span>© <span id="year"></span> NEXA · Demo</span>
+  </footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear()</script>
 </body>
 </html>
