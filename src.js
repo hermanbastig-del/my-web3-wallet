@@ -49,14 +49,14 @@ connectBtn.addEventListener('click', async () => {
       'Zeitüberschreitung bei der WalletConnect-Initialisierung. Bitte prüfe die Projekt-ID und die Domain-Freigabe im WalletConnect-Dashboard.'
     );
 
-    statusEl.textContent = '2/3 – Verbindung zum WalletConnect-Relay wird aufgebaut …';
+    statusEl.textContent = '2/3 – Sichere, reine Leseverbindung wird vorbereitet …';
     const result = await withTimeout(
       client.connect({
         requiredNamespaces: {
           eip155: {
             chains: ['eip155:1'],
-            methods: ['eth_chainId', 'eth_accounts'],
-            events: ['chainChanged', 'accountsChanged']
+            methods: [],
+            events: []
           }
         }
       }),
@@ -73,8 +73,8 @@ connectBtn.addEventListener('click', async () => {
 
     session = await withTimeout(
       result.approval(),
-      120000,
-      'Es kam innerhalb von 2 Minuten keine Wallet-Bestätigung. Scanne den QR-Code erneut oder starte einen neuen Versuch.'
+      270000,
+      'Nach 4 Minuten und 30 Sekunden ist keine Wallet-Bestätigung eingegangen. Erstelle einen neuen QR-Code und bestätige ihn direkt in Trust Wallet.'
     );
 
     const accounts = session.namespaces?.eip155?.accounts || [];
@@ -83,8 +83,12 @@ connectBtn.addEventListener('click', async () => {
     statusEl.textContent = 'Wallet verbunden. Keine Transaktion ausgeführt.';
   } catch (e) {
     showError(e?.message || 'Verbindung fehlgeschlagen oder abgebrochen.');
-    if (uri && qrImg.src) {
-      statusEl.textContent = 'Der QR-Code bleibt verfügbar. Prüfe die Wallet oder starte einen neuen Versuch.';
+    if (e?.message?.includes('4 Minuten und 30 Sekunden')) {
+      uri = '';
+      qrImg.removeAttribute('src');
+      statusEl.textContent = 'Dieser QR-Code ist abgelaufen. Erstelle bitte einen neuen.';
+    } else if (uri && qrImg.src) {
+      statusEl.textContent = 'Wallet-Anfrage noch offen. Prüfe Trust Wallet oder erstelle bei Bedarf einen neuen QR-Code.';
     } else {
       statusEl.textContent = 'Verbindung konnte nicht gestartet werden.';
     }
