@@ -13,7 +13,9 @@ The WalletConnect Project ID is configured in `src.js`. For production, the corr
 
 `https://hermanbastig-del.github.io`
 
-The app requests only the Ethereum chain ID and account addresses. It does not request signatures or transactions, and it never asks for private keys or recovery phrases.
+The app follows Trust Wallet's documented WalletConnect Sign API pattern with optional EVM namespaces. It requests only the read-only methods `eth_accounts` and `eth_chainId`, plus `chainChanged` and `accountsChanged` events. It does not request signatures or transactions, and it never asks for private keys or recovery phrases.
+
+The page also offers the official Trust Wallet universal link (`https://link.trustwallet.com/wc?uri=...`) as an alternative to scanning the QR code.
 
 ## GitHub Pages
 
