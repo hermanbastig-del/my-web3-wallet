@@ -1,25 +1,28 @@
-# WalletConnect mit privatem Verbindungs-Dashboard
+# NEXA Digital Assets – Demo
 
-Die statische GitHub-Pages-Seite verbindet Trust Wallet oder andere WalletConnect-Wallets. Ein bestätigtes Verbindungsereignis wird nur nach separater Zustimmung an Supabase übertragen. Das private Dashboard unter dashboard.html lässt ausschließlich freigegebene, angemeldete Admin-E-Mails lesen.
-
-Gespeichert werden die öffentliche EVM-Adresse, Netzwerk-ID, Verbindungsart und Zeitpunkt. Es werden keine Guthaben, Transaktionen, Signaturen, Recovery Phrases oder privaten Schlüssel abgefragt. Die Einträge bleiben bestehen, bis der Projektbetreiber sie in Supabase löscht. Die Erfassung lässt sich vor der Verbindung ablehnen. Ohne Signatur sind die Adressen Client-Meldungen und kein kryptografischer Eigentumsnachweis.
-
-## Einrichtung
-
-1. Supabase Project URL und Publishable key sind in supabase-config.js hinterlegt. Der Publishable key ist für Browser-Apps vorgesehen; niemals einen service_role-Schlüssel in diese Datei eintragen.
-2. Führe supabase.sql genau einmal im Supabase SQL Editor aus. Die RLS-Regeln erlauben nur INSERT für Besucher und SELECT für angemeldete, freigegebene Admin-E-Mails.
-3. Füge deine Admin-E-Mail in wallet_dashboard_admins ein. Ersetze die Adresse und führe diese Abfrage im SQL Editor aus:
-
-       insert into public.wallet_dashboard_admins (email)
-       values (lower('admin@example.com'));
-
-4. Aktiviere Supabase Auth für E-Mail-Einmal-Links und trage in Auth → URL Configuration die Live-Dashboard-URL als Redirect ein: https://hermanbastig-del.github.io/my-web3-wallet/dashboard.html. Für den produktiven Versand an beliebige Adressen SMTP konfigurieren. Die erste Anmeldung legt den Auth-Benutzer an; nur die eingetragene Admin-E-Mail kann Wallet-Ereignisse lesen.
-5. Veröffentliche alle Dateien dieses Ordners im GitHub-Pages-Repository. Für dieses Projekt ist das Admin-Dashboard anschließend unter /my-web3-wallet/dashboard.html erreichbar.
-
-Die Dashboard-Anmeldung verwendet einen E-Mail-Einmal-Link, kein dauerhaftes Passwort. Ein nicht freigegebener Benutzer kann sich zwar authentifizieren, aber durch Row Level Security keine Wallet-Ereignisse lesen.
+Dieses Repository enthält eine statische Demonstrationsoberfläche für eine mögliche Krypto-Investmentplattform.
 
 ## Seiten
 
-- Verbindungsseite: index.html
-- Privates Admin-Dashboard: dashboard.html
-- SQL-Schema und Zugriffsrichtlinien: supabase.sql
+- `index.html`: öffentliche Landingpage
+- `konto.html`: Kunden-Demo-Konto mit visuellen Ein- und Auszahlungsabläufen
+- `wallet.html`: bisherige WalletConnect-Verbindungsdemo
+- `dashboard.html`: bisheriges privates Wallet-Verbindungs-Dashboard
+
+## Wichtiger Funktionsumfang
+
+Die Ein- und Auszahlungsdialoge in `konto.html` sind **nur Frontend-Demos**. Sie senden keine Zahlungsaufträge, nehmen keine Bankdaten oder Wallet-Zieladressen entgegen, speichern keine Beträge und bewegen keine Fiat- oder Kryptowerte. Das Demo-Konto zeigt ausschließlich Platzhalterwerte.
+
+GitHub Pages ist ein statischer Hosting-Dienst. Ein echter Kundenbereich benötigt zusätzlich mindestens ein sicheres Backend mit Authentifizierung, Datenbank/Ledger, serverseitiger Prüfung, Protokollierung und einem integrierten Zahlungs-/Verwahrungspartner. Zugangsdaten mit privilegierten Rechten dürfen niemals in Browser-JavaScript veröffentlicht werden.
+
+## Vor einem Produktivstart in Deutschland/EU
+
+Wer Kryptowerte-Dienstleistungen für Kunden erbringt, muss die konkrete Tätigkeit rechtlich einordnen und gegebenenfalls eine MiCA-Zulassung als CASP einholen. Die BaFin erklärt Zulassung und Verfahren auf ihrer [MiCA-Informationsseite](https://www.bafin.de/DE/Unternehmen/Erlaubnis/Erlaubnis_node.html). MiCA Art. 70 enthält Anforderungen zum Schutz von Kundengeldern; Zahlungsdienste dürfen nur von entsprechend zugelassenen Anbietern erbracht werden. Siehe [MiCA-Verordnung (EU) 2023/1114](https://eur-lex.europa.eu/eli/reg/2023/1114/oj/eng).
+
+Zusätzlich sind – je nach Geschäftsmodell – unter anderem KYC/AML, Sanktionsprüfungen, sichere Verwahrung/Segregation von Kundengeldern und Kryptowerten, Beschwerdeverfahren, Risikoaufklärung, Datenschutz, Informationssicherheit, DORA und gegebenenfalls weitere Erlaubnisse zu prüfen. Die konkreten Anforderungen hängen davon ab, ob die Plattform beispielsweise nur vermittelt, Kryptowerte verwahrt, tauscht, Transfers ausführt oder Kundenportfolios verwaltet.
+
+**Diese Demo ist weder eine Zulassung noch ein Nachweis, dass ein Unternehmen Finanz- oder Kryptowerte-Dienstleistungen anbieten darf.** Firmenname, Betreiberangaben, Impressum, Datenschutzerklärung, Vertragsunterlagen, Produktinformationen und Risikohinweise müssen vor einem öffentlichen Produktivbetrieb mit echten Kunden und Geldern ergänzt und fachlich geprüft werden.
+
+## Veröffentlichung
+
+Der GitHub-Actions-Workflow veröffentlicht den statischen Inhalt automatisch auf GitHub Pages, sobald Änderungen nach `main` gepusht werden.
