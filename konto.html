@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a1020">
+  <meta name="description" content="NEXA Demo-Konto – Portfolio und Zahlungsabläufe in einer nicht produktiven Vorschau.">
+  <title>Demo-Konto | NEXA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./investment.css">
+</head>
+<body class="account-page">
+  <div class="demo-ribbon"><span class="demo-pulse"></span> DEMO-MODUS · GELDFLÜSSE SIND DEAKTIVIERT</div>
+  <header class="account-header">
+    <a class="logo" href="./"><span class="logo-mark">N</span><span>NEXA<span class="logo-light"> / DIGITAL ASSETS</span></span></a>
+    <div class="account-header-right"><span class="demo-account-pill">● DEMO-KONTO</span><a href="./" class="back-home">← Zur Website</a></div>
+  </header>
+
+  <main class="account-layout">
+    <aside class="account-sidebar">
+      <div class="user-card"><div class="avatar">D</div><div><b>Demo-Nutzer</b><small>Vorschau-Konto</small></div><span class="online-dot"></span></div>
+      <nav class="side-nav" aria-label="Kontonavigation">
+        <a class="active" href="#overview"><span>▦</span> Übersicht</a>
+        <a href="#assets"><span>◈</span> Vermögenswerte</a>
+        <a href="#activity"><span>↻</span> Aktivitäten</a>
+      </nav>
+      <div class="sidebar-note"><span>ⓘ</span><p>Dies ist ein nicht produktives Demo-Konto. Die angezeigten Werte sind Platzhalter und kein Anlageangebot.</p></div>
+      <a class="sidebar-home" href="./">NEXA Website ↗</a>
+    </aside>
+
+    <section class="account-main" id="overview">
+      <div class="account-title-row"><div><div class="eyebrow"><span class="eyebrow-line"></span> KUNDENBEREICH</div><h1>Dein Portfolio</h1><p>Willkommen in deiner Demo-Übersicht.</p></div><span class="demo-badge">DEMO-DATEN</span></div>
+
+      <div class="demo-warning"><span class="warning-icon">!</span><div><b>Keine echten Ein- oder Auszahlungen möglich</b><p>Die Buttons zeigen nur den vorgesehenen Ablauf. Es werden keine Gelder angenommen, gesendet, gespeichert oder investiert.</p></div></div>
+
+      <div class="balance-grid">
+        <article class="balance-card primary-balance"><div class="balance-heading"><span>DEMO-PORTFOLIOWERT</span><span class="balance-icon">◈</span></div><div class="balance-value">€ 0,00</div><div class="balance-caption">Kein echtes Guthaben hinterlegt</div><div class="balance-foot"><span class="neutral-pill">— Keine Performance-Daten</span></div></article>
+        <article class="quick-actions"><div class="quick-title">Geldbewegungen <span>DEMO</span></div><button class="action-button deposit-action" type="button" data-open-dialog="deposit"><span class="action-icon">＋</span><span><b>Einzahlen</b><small>Einzahlungsablauf ansehen</small></span><span class="action-arrow">→</span></button><button class="action-button withdraw-action" type="button" data-open-dialog="withdraw"><span class="action-icon">↗</span><span><b>Auszahlen</b><small>Auszahlungsablauf ansehen</small></span><span class="action-arrow">→</span></button></article>
+      </div>
+
+      <section class="account-section" id="assets"><div class="section-title-row"><div><h2>Deine Vermögenswerte</h2><p>Platzhalter-Bestände – keine Live-Kurse oder echten Guthaben.</p></div><span class="muted-count">3 ASSETS</span></div>
+        <div class="asset-table">
+          <div class="asset-row asset-head"><span>ASSET</span><span>BESTAND</span><span>WERT</span><span>STATUS</span></div>
+          <div class="asset-row"><span class="asset-name"><i class="coin coin-btc">₿</i><span><b>Bitcoin</b><small>BTC</small></span></span><b>0,000000 BTC</b><b>€ 0,00</b><span class="asset-empty">Demo</span></div>
+          <div class="asset-row"><span class="asset-name"><i class="coin coin-eth">◆</i><span><b>Ethereum</b><small>ETH</small></span></span><b>0,000000 ETH</b><b>€ 0,00</b><span class="asset-empty">Demo</span></div>
+          <div class="asset-row"><span class="asset-name"><i class="coin coin-sol">◎</i><span><b>Solana</b><small>SOL</small></span></span><b>0,000000 SOL</b><b>€ 0,00</b><span class="asset-empty">Demo</span></div>
+        </div>
+      </section>
+
+      <section class="account-section" id="activity"><div class="section-title-row"><div><h2>Letzte Aktivitäten</h2><p>Es werden keine Transaktionen ausgeführt.</p></div><span class="muted-count">LIVE-FUNKTION AUS</span></div>
+        <div class="empty-activity"><span class="empty-activity-icon">↻</span><b>Noch keine Aktivitäten</b><p>In einem späteren Produktivsystem würden bestätigte Ein- und Auszahlungen hier erscheinen.</p></div>
+      </section>
+
+      <div class="account-disclaimer"><b>Risikohinweis:</b> Kryptowerte sind volatil und können zu erheblichen Verlusten bis hin zum vollständigen Verlust des eingesetzten Kapitals führen. Diese Oberfläche ist eine technische Demo, keine Anlageberatung und kein Angebot zum Erwerb oder zur Verwahrung von Kryptowerten.</div>
+      <footer class="account-footer"><a href="./">NEXA</a><span>Demo-Version · Keine Geldbewegungen</span><a href="./wallet.html">WalletConnect-Demo</a></footer>
+    </section>
+  </main>
+
+  <dialog id="payment-dialog" class="payment-dialog">
+    <form id="payment-form" method="dialog">
+      <div class="dialog-top"><div><span class="dialog-eyebrow" id="dialog-eyebrow">DEMO-ABLAUF</span><h2 id="dialog-title">Einzahlung</h2></div><button class="dialog-close" type="button" data-close-dialog aria-label="Dialog schließen">×</button></div>
+      <div class="dialog-notice"><span>!</span><p><b>Nur eine Vorschau.</b> Dieser Ablauf ist nicht mit einer Bank, Börse oder Blockchain verbunden. Es wird kein Geld bewegt.</p></div>
+      <label for="payment-amount">Betrag (EUR)</label>
+      <div class="amount-input"><span>€</span><input id="payment-amount" name="amount" type="number" min="10" max="100000" step="0.01" placeholder="z. B. 250,00" required></div>
+      <label for="payment-method">Vorgesehene Methode</label>
+      <select id="payment-method" name="method"><option value="Banküberweisung">Banküberweisung</option><option value="Krypto-Transfer">Krypto-Transfer</option></select>
+      <p class="dialog-help" id="dialog-help">Im Produktivsystem würde hier ein zugelassener Zahlungs- oder Kryptowerte-Dienstleister eingebunden.</p>
+      <button class="button button-primary dialog-submit" id="payment-submit" type="submit">Demo-Ablauf ansehen <span>→</span></button>
+      <p class="dialog-result" id="dialog-result" role="status" aria-live="polite"></p>
+    </form>
+  </dialog>
+  <script src="./investment.js"></script>
+</body>
+</html>
