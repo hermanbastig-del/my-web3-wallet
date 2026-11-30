@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="Verbinde deine Ethereum-Wallet über WalletConnect.">
+  <title>Wallet sicher verbinden</title>
+  <link rel="preconnect" href="https://esm.sh" crossorigin>
+  <link rel="preconnect" href="https://relay.walletconnect.com" crossorigin>
+  <link rel="modulepreload" href="https://esm.sh/@walletconnect/sign-client@2.26.0" crossorigin>
+  <link rel="modulepreload" href="https://esm.sh/qrcode@1.5.4" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="WalletConnect Startseite">
+        <span class="brand-mark" aria-hidden="true">W</span>
+        <span>WalletConnect</span>
+      </a>
+      <span class="read-only"><span class="dot"></span> Keine Transaktionen</span>
+    </header>
+    <section class="card" aria-labelledby="page-title">
+      <div class="eyebrow">ETHEREUM · EVM</div>
+      <h1 id="page-title">Wallet verbinden</h1>
+      <p class="lead">Nutze deine Trust-Wallet-Erweiterung oder verbinde dein Smartphone bequem per QR-Code.</p>
+      <ol class="steps" aria-label="Ablauf">
+        <li><span>1</span><span>Wallet wählen</span></li>
+        <li><span>2</span><span>In der Wallet bestätigen</span></li>
+        <li><span>3</span><span>Verbindung steht</span></li>
+      </ol>
+      <div class="consent-box">
+        <p>Für das Dashboard werden deine <strong>öffentliche Wallet-Adresse</strong>, das Netzwerk, die Verbindungsart und der Zeitpunkt gespeichert. Nur angemeldete Dashboard-Admins können die Einträge sehen; sie bleiben dort, bis ein Admin sie löscht.</p>
+        <label class="consent-label" for="dashboard-consent">
+          <input id="dashboard-consent" type="checkbox">
+          <span>Ich stimme zu, diese Verbindungsdaten im Dashboard zu speichern.</span>
+        </label>
+      </div>
+      <button id="connect" class="primary" type="button" disabled>
+        <span class="wallet-symbol" aria-hidden="true">◈</span>
+        <span id="connect-label">Wallet verbinden</span>
+        <span class="button-arrow" aria-hidden="true">→</span>
+      </button>
+      <p id="setup-message" class="setup-message" role="status">Dashboard wird eingerichtet.</p>
+      <section id="qr-area" class="qr-panel" hidden aria-live="polite">
+        <div class="panel-heading"><span class="loader" aria-hidden="true"></span><span>Mit WalletConnect verbinden</span></div>
+        <img id="qr" alt="WalletConnect-Verbindungs-QR-Code">
+        <p id="status" class="status" role="status">Verbindung wird vorbereitet …</p>
+        <a id="open-wallet" class="secondary" hidden rel="noopener noreferrer">In Trust Wallet öffnen</a>
+        <button id="copy" class="copy-link" type="button" disabled>Verbindungslink kopieren</button>
+      </section>
+      <section id="connected" class="connected" hidden aria-live="polite">
+        <div class="success-icon" aria-hidden="true">✓</div>
+        <div><h2>Wallet verbunden</h2><p id="connected-status" class="connected-status"></p></div>
+        <div class="address-label">ÖFFENTLICHE ADRESSE</div>
+        <p id="account" class="account"></p>
+        <p id="dashboard-sync-status" class="sync-status" aria-live="polite"></p>
+        <button id="disconnect" class="disconnect" type="button">Verbindung auf dieser Seite beenden</button>
+      </section>
+      <div id="error" class="error" role="alert" hidden></div>
+      <aside class="security">
+        <span class="shield" aria-hidden="true">✓</span>
+        <p><strong>Deine Schlüssel bleiben bei dir.</strong> Diese Seite fragt niemals nach deiner Recovery Phrase oder deinem privaten Schlüssel. Es werden keine Signaturen angefordert und keine Transaktionen ausgeführt.</p>
+      </aside>
+      <footer><span>WalletConnect</span><span>Öffentliche Verbindungsdaten</span><a href="./dashboard.html">Admin-Dashboard</a></footer>
+    </section>
+  </main>
+  <script type="module" src="./src.js"></script>
+</body>
+</html>
