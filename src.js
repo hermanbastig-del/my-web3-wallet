@@ -1,6 +1,5 @@
 import SignClient from 'https://esm.sh/@walletconnect/sign-client@2.21.1';
 import QRCode from 'https://esm.sh/qrcode@1.5.4';
-import './style.css';
 
 const connectBtn = document.querySelector('#connect');
 const qrArea = document.querySelector('#qr-area');
