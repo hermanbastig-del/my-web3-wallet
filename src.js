@@ -38,7 +38,8 @@ const isTrustProvider = provider =>
   (provider.isTrust === true || provider.isTrustWallet === true);
 
 const getTrustWalletProvider = () => {
-  const trustNamespaceProvider = window.trustwallet?.ethereum;
+  const trustNamespaceProvider =
+    window.trustwallet?.ethereum || window.trustWallet?.ethereum;
   if (isTrustProvider(trustNamespaceProvider)) return trustNamespaceProvider;
 
   const injected = window.ethereum;
