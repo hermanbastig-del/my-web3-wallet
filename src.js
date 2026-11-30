@@ -2,7 +2,6 @@ import SignClient from 'https://esm.sh/@walletconnect/sign-client@2.21.1';
 import QRCode from 'https://esm.sh/qrcode@1.5.4';
 import './style.css';
 
-const projectInput = document.querySelector('#projectId');
 const connectBtn = document.querySelector('#connect');
 const qrArea = document.querySelector('#qr-area');
 const qrImg = document.querySelector('#qr');
@@ -14,15 +13,12 @@ const disconnectBtn = document.querySelector('#disconnect');
 const errorEl = document.querySelector('#error');
 
 let client, session, uri = '';
-projectInput.value = localStorage.getItem('wcProjectId') || '';
+const projectId = 'b32b1f6c-0196-46fd-be35-30a6bff81bac';
 
 const showError = msg => { errorEl.textContent = msg; errorEl.hidden = !msg; };
 
 connectBtn.addEventListener('click', async () => {
   showError('');
-  const projectId = projectInput.value.trim();
-  if (!projectId) { showError('Bitte zuerst deine WalletConnect Project ID eintragen.'); return; }
-  localStorage.setItem('wcProjectId', projectId);
   connectBtn.disabled = true;
   connectBtn.textContent = 'Wird vorbereitet …';
   qrArea.hidden = true;
