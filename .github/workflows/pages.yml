@@ -25,7 +25,7 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: .
-          artifact_name: site-${{ github.run_id }}-${{ github.run_attempt }}
+          name: site-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
