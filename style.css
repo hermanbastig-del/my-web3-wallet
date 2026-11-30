@@ -15,7 +15,8 @@ button{border:0;border-radius:13px;padding:13px 18px;font-weight:700;font-size:1
 button:hover{transform:translateY(-1px)}
 button:disabled{opacity:.55;cursor:wait}
 .primary{width:100%;background:linear-gradient(135deg,#4f86ff,#7654ff);color:white}
-.secondary{background:#24354c;color:#e6edf7;width:100%;margin-top:8px}
+.secondary{display:block;background:#24354c;color:#e6edf7;width:100%;margin-top:8px;text-decoration:none;text-align:center}
+a.secondary{padding:13px 18px;border-radius:13px;font-weight:700;font-size:15px}
 #qr{width:min(300px,100%);background:#fff;padding:12px;border-radius:16px;margin:18px auto 8px;display:block}
 .status{color:#c3d4ec;font-size:14px;line-height:1.5}
 .connected{margin-top:18px;padding:16px;border:1px solid #2e5a48;background:#11271f;border-radius:16px}
