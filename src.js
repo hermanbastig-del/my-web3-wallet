@@ -68,7 +68,7 @@ connectBtn.addEventListener('click', async () => {
         optionalNamespaces: {
           eip155: {
             chains: ['eip155:1'],
-            methods: ['eth_accounts', 'eth_chainId'],
+            methods: ['eth_accounts'],
             events: ['chainChanged', 'accountsChanged']
           }
         }
