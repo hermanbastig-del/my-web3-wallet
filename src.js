@@ -1,4 +1,4 @@
-import SignClient from 'https://esm.sh/@walletconnect/sign-client@2.21.1';
+import SignClient from 'https://esm.sh/@walletconnect/sign-client@2.26.0';
 import QRCode from 'https://esm.sh/qrcode@1.5.4';
 
 const connectBtn = document.querySelector('#connect');
@@ -12,7 +12,7 @@ const disconnectBtn = document.querySelector('#disconnect');
 const errorEl = document.querySelector('#error');
 
 let client, session, uri = '';
-const projectId = 'b32b1f6c-0196-46fd-be35-30a6bff81bac';
+const projectId = 'b13c3dfe7d4f19835eb8828204ca2758';
 
 const showError = msg => {
   errorEl.textContent = msg;
