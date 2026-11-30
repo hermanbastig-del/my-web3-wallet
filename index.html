@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <title>Wallet verbinden</title>
+</head>
+<body>
+  <div class="page">
+    <main class="card">
+      <div class="brand"><div class="mark">W</div><span>WalletConnect</span></div>
+      <h1>Wallet verbinden</h1>
+      <p class="lead">Erstelle einen WalletConnect-QR-Code und verbinde deine Wallet bewusst und sicher.</p>
+      <label for="projectId">WalletConnect Project ID</label>
+      <input id="projectId" type="text" autocomplete="off" placeholder="Project ID aus dashboard.walletconnect.com">
+      <p class="hint">Die Project ID ist eine öffentliche App-ID, kein Wallet-Geheimnis.</p>
+      <button id="connect" class="primary">QR-Code erstellen</button>
+      <section id="qr-area" hidden>
+        <img id="qr" alt="WalletConnect-Verbindungs-QR-Code">
+        <p id="status" class="status" role="status">QR-Code bereit – in deiner Wallet scannen.</p>
+        <button id="copy" class="secondary">Verbindungslink kopieren</button>
+      </section>
+      <section id="connected" hidden class="connected">
+        <div class="success">✓</div><h2>Wallet verbunden</h2>
+        <p id="account" class="account"></p>
+        <button id="disconnect" class="secondary">Verbindung trennen</button>
+      </section>
+      <div id="error" class="error" role="alert"></div>
+      <div class="security"><strong>Sicherheit</strong><br>Diese Seite fragt niemals nach deiner Recovery Phrase oder deinem privaten Schlüssel. Sie fordert keine Signaturen an und führt keine Transaktionen aus.</div>
+      <footer>WalletConnect · Ethereum (EVM) · Keine Transaktionen</footer>
+    </main>
+  </div>
+  <script type="module" src="./src.js"></script>
+</body>
+</html>
