@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08111f">
+  <meta name="description" content="Privates Dashboard für Wallet-Verbindungen.">
+  <title>Wallet-Dashboard</title>
+  <link rel="stylesheet" href="./dashboard.css">
+</head>
+<body>
+  <main class="dashboard-shell">
+    <header class="dash-topbar">
+      <a class="dash-brand" href="./"><span class="brand-mark">W</span><span>WalletConnect <small>ADMIN</small></span></a>
+      <a class="back-link" href="./">← Zur Verbindungsseite</a>
+    </header>
+
+    <section id="setup-panel" class="auth-card" hidden>
+      <div class="eyebrow">EINMALIGE EINRICHTUNG</div>
+      <h1>Supabase verbinden</h1>
+      <p>Trage Projekt-URL und Publishable Key in <code>supabase-config.js</code> ein und richte danach die Tabellen aus <code>supabase.sql</code> ein.</p>
+    </section>
+
+    <section id="login-panel" class="auth-card" hidden>
+      <div class="eyebrow">PRIVATER BEREICH</div>
+      <h1>Admin-Anmeldung</h1>
+      <p class="muted">Melde dich mit einem sicheren Einmal-Link an. Ein Passwort wird nicht abgefragt.</p>
+      <form id="login-form">
+        <label for="email">Freigegebene Admin-E-Mail</label>
+        <input id="email" name="email" type="email" autocomplete="email" required>
+        <button id="login-button" class="primary" type="submit">Einmal-Link senden <span>→</span></button>
+      </form>
+      <p id="login-message" class="message" role="status" aria-live="polite"></p>
+      <p class="auth-note">Nur Admin-Konten, die in Supabase freigegeben wurden, können Wallet-Einträge sehen.</p>
+    </section>
+
+    <section id="dashboard-panel" hidden>
+      <div class="dash-heading">
+        <div><div class="eyebrow">PRIVATE VERBINDUNGSÜBERSICHT</div><h1>Wallet-Dashboard</h1><p class="muted">Bestätigte Wallet-Verbindungen, die Besucher mit Datenspeicherung freigegeben haben.</p></div>
+        <div class="dash-actions"><span class="live-pill"><span class="dot"></span> Aktualisiert</span><button id="refresh" class="quiet-button" type="button">↻ Aktualisieren</button><button id="logout" class="quiet-button" type="button">Abmelden</button></div>
+      </div>
+
+      <div class="metrics" aria-label="Übersicht">
+        <article class="metric"><span>VERBINDUNGEN</span><strong id="metric-total">—</strong><small>geladene Ereignisse</small></article>
+        <article class="metric"><span>WALLETS</span><strong id="metric-wallets">—</strong><small>eindeutige Adressen</small></article>
+        <article class="metric"><span>HEUTE</span><strong id="metric-today">—</strong><small>Verbindungen seit Mitternacht</small></article>
+      </div>
+
+      <section class="table-card">
+        <div class="table-heading"><div><h2>Verbindungsereignisse</h2><p id="updated-at" class="muted">Wird geladen …</p></div><label class="search-wrap"><span aria-hidden="true">⌕</span><input id="filter" type="search" placeholder="Adresse filtern" aria-label="Wallet-Adresse filtern"></label></div>
+        <p id="data-message" class="message" role="status" aria-live="polite"></p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>WALLET-ADRESSE</th><th>NETZWERK</th><th>VERBUNDEN ÜBER</th><th>ZEITPUNKT</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <div id="empty-state" class="empty-state" hidden><span>◈</span><strong>Noch keine Verbindungen</strong><p>Bestätigte Verbindungen erscheinen hier, sobald Besucher der Speicherung zugestimmt haben.</p></div>
+        <div class="table-footer"><span id="row-count">0 Einträge</span><span>Neue Ereignisse werden automatisch geladen.</span></div>
+      </section>
+      <p class="privacy-note">Die Tabelle zeigt vom Browser gemeldete öffentliche Adressen und Verbindungszeitpunkte. Ohne Signatur wird die Eigentümerschaft nicht kryptografisch nachgewiesen. Das Dashboard zeigt keine Guthaben oder Transaktionen.</p>
+    </section>
+  </main>
+  <script type="module" src="./dashboard.js"></script>
+</body>
+</html>

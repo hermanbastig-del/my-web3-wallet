@@ -1,255 +1,257 @@
-import SignClient from 'https://esm.sh/@walletconnect/sign-client@2.26.0';
-import QRCode from 'https://esm.sh/qrcode@1.5.4';
+import SignClient from 'https://esm.sh/@walletconnect/sign-client@2.26.0'
+import QRCode from 'https://esm.sh/qrcode@1.5.4'
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.119.2'
+import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, isSupabaseConfigured } from './supabase-config.js'
 
-const connectBtn = document.querySelector('#connect');
-const qrArea = document.querySelector('#qr-area');
-const qrImg = document.querySelector('#qr');
-const statusEl = document.querySelector('#status');
-const copyBtn = document.querySelector('#copy');
-const openWalletLink = document.querySelector('#open-wallet');
-const connectedArea = document.querySelector('#connected');
-const accountEl = document.querySelector('#account');
-const disconnectBtn = document.querySelector('#disconnect');
-const errorEl = document.querySelector('#error');
+const connectBtn = document.querySelector('#connect')
+const connectLabel = document.querySelector('#connect-label')
+const consentCheckbox = document.querySelector('#dashboard-consent')
+const setupMessage = document.querySelector('#setup-message')
+const qrArea = document.querySelector('#qr-area')
+const qrImg = document.querySelector('#qr')
+const statusEl = document.querySelector('#status')
+const copyBtn = document.querySelector('#copy')
+const openWalletLink = document.querySelector('#open-wallet')
+const connectedArea = document.querySelector('#connected')
+const connectedStatus = document.querySelector('#connected-status')
+const syncStatus = document.querySelector('#dashboard-sync-status')
+const accountEl = document.querySelector('#account')
+const disconnectBtn = document.querySelector('#disconnect')
+const errorEl = document.querySelector('#error')
 
-let client;
-let session;
-let injectedProvider;
-let injectedHandlers;
-let uri = '';
-let isConnected = false;
+const dashboard = isSupabaseConfigured ? createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY) : null
+let client
+let session
+let injectedProvider
+let injectedHandlers
+let uri = ''
+let isConnected = false
+let isBusy = false
+let currentAddress = ''
 
-const projectId = 'b13c3dfe7d4f19835eb8828204ca2758';
-const approvalTimeoutMs = 270000;
+const projectId = 'b13c3dfe7d4f19835eb8828204ca2758'
+const approvalTimeoutMs = 270000
 
-const showError = msg => {
-  errorEl.textContent = msg;
-  errorEl.hidden = !msg;
-};
+const showError = message => {
+  errorEl.textContent = message
+  errorEl.hidden = !message
+}
 
-const withTimeout = (promise, ms, message) => Promise.race([
-  promise,
-  new Promise((_, reject) => setTimeout(() => reject(new Error(message)), ms))
-]);
+const withTimeout = (promise, ms, message) => new Promise((resolve, reject) => {
+  const timer = setTimeout(() => reject(new Error(message)), ms)
+  promise.then(value => { clearTimeout(timer); resolve(value) }, error => { clearTimeout(timer); reject(error) })
+})
 
-const isTrustProvider = provider =>
-  !!provider &&
-  typeof provider.request === 'function' &&
-  (provider.isTrust === true || provider.isTrustWallet === true);
+const updateConnectAvailability = () => {
+  const consentGiven = consentCheckbox.checked
+  connectBtn.disabled = isBusy || isConnected || !isSupabaseConfigured || !consentGiven
+  if (!isSupabaseConfigured) setupMessage.textContent = 'Das Wallet-Dashboard ist noch nicht mit Supabase konfiguriert.'
+  else if (!consentGiven) setupMessage.textContent = 'Stimme der Speicherung zu, um die Wallet-Verbindung zu starten.'
+  else setupMessage.textContent = 'Erst nach deiner Bestätigung in der Wallet wird der Eintrag im Dashboard gespeichert.'
+}
+
+const getClient = async () => {
+  if (client) return client
+  client = await withTimeout(SignClient.init({
+    projectId,
+    metadata: {
+      name: 'Wallet verbinden',
+      description: 'Wallet-Verbindung und private Verbindungsübersicht',
+      url: location.origin,
+      icons: []
+    }
+  }), 25000, 'WalletConnect konnte nicht initialisiert werden. Prüfe Netzwerk und Project ID.')
+  client.on('session_delete', ({ topic }) => {
+    if (session?.topic !== topic) return
+    session = undefined
+    isConnected = false
+    currentAddress = ''
+    connectedArea.hidden = true
+    connectLabel.textContent = 'Wallet verbinden'
+    showError('Die Wallet hat die Verbindung beendet.')
+  })
+  return client
+}
+
+const isTrustProvider = provider => Boolean(provider && typeof provider.request === 'function' &&
+  (provider.isTrust === true || provider.isTrustWallet === true))
 
 const getTrustWalletProvider = () => {
-  const trustNamespaceProvider =
-    window.trustwallet?.ethereum || window.trustWallet?.ethereum;
-  if (isTrustProvider(trustNamespaceProvider)) return trustNamespaceProvider;
+  const namespaced = window.trustwallet?.ethereum || window.trustWallet?.ethereum
+  if (isTrustProvider(namespaced)) return namespaced
+  const injected = window.ethereum
+  if (isTrustProvider(injected)) return injected
+  const providers = injected?.providers
+  return Array.isArray(providers) ? providers.find(isTrustProvider) || null : null
+}
 
-  const injected = window.ethereum;
-  if (isTrustProvider(injected)) return injected;
+const chainName = chainId => {
+  const normalized = String(chainId || '').toLowerCase()
+  if (normalized === 'eip155:1' || normalized === '0x1') return 'Ethereum Mainnet'
+  if (normalized.startsWith('eip155:')) return `EVM-Netzwerk ${normalized.slice(7)}`
+  if (normalized.startsWith('0x')) return `EVM-Netzwerk ${Number.parseInt(normalized, 16)}`
+  return 'Ethereum (EVM)'
+}
 
-  const providers = injected?.providers;
-  if (Array.isArray(providers)) {
-    const trustProvider = providers.find(isTrustProvider);
-    if (trustProvider) return trustProvider;
-  }
-
-  return null;
-};
+const normalizedChainId = chainId => {
+  if (String(chainId).startsWith('eip155:')) return String(chainId)
+  if (String(chainId).startsWith('0x')) return `eip155:${Number.parseInt(chainId, 16)}`
+  return 'eip155:1'
+}
 
 const resetQr = () => {
-  uri = '';
-  qrImg.removeAttribute('src');
-  openWalletLink.hidden = true;
-  openWalletLink.removeAttribute('href');
-  copyBtn.disabled = true;
-};
+  uri = ''
+  qrImg.removeAttribute('src')
+  openWalletLink.hidden = true
+  openWalletLink.removeAttribute('href')
+  copyBtn.disabled = true
+}
 
 const removeInjectedListeners = () => {
-  if (!injectedProvider || !injectedHandlers) return;
-  injectedProvider.removeListener?.('accountsChanged', injectedHandlers.accountsChanged);
-  injectedProvider.removeListener?.('chainChanged', injectedHandlers.chainChanged);
-  injectedHandlers = undefined;
-};
+  if (!injectedProvider || !injectedHandlers) return
+  injectedProvider.removeListener?.('accountsChanged', injectedHandlers.accountsChanged)
+  injectedProvider.removeListener?.('chainChanged', injectedHandlers.chainChanged)
+  injectedHandlers = undefined
+}
 
-const showConnected = (address, chainId, method) => {
-  accountEl.textContent = address;
-  connectedArea.hidden = false;
-  qrArea.hidden = true;
-  isConnected = true;
-  connectBtn.textContent = 'Wallet verbunden';
-  statusEl.textContent = method === 'injected'
-    ? `Direkt mit Trust Wallet verbunden${chainId ? ` (Chain ID ${chainId})` : ''}. Keine Transaktion ausgeführt.`
-    : 'WalletConnect-Verbindung bestätigt. Keine Transaktion ausgeführt.';
-};
+const recordConnection = async ({ address, chainId, method }) => {
+  syncStatus.textContent = 'Dashboard-Eintrag wird gespeichert …'
+  try {
+    const { error } = await dashboard.from('wallet_connections').insert({
+      wallet_address: address.toLowerCase(),
+      chain_id: normalizedChainId(chainId),
+      connection_method: method,
+      consented_at: new Date().toISOString()
+    })
+    syncStatus.textContent = error
+      ? 'Wallet verbunden, aber der Dashboard-Eintrag konnte nicht gespeichert werden. Bitte Betreiber informieren.'
+      : 'Mit deiner Zustimmung im privaten Dashboard gespeichert.'
+  } catch {
+    syncStatus.textContent = 'Wallet verbunden, aber Supabase war nicht erreichbar. Es wurde kein Dashboard-Eintrag gespeichert.'
+  }
+}
+
+const showConnected = async (address, chainId, method) => {
+  currentAddress = address
+  accountEl.textContent = address
+  connectedStatus.textContent = `${method === 'injected' ? 'Trust Wallet' : 'WalletConnect'} · ${chainName(chainId)}`
+  connectedArea.hidden = false
+  qrArea.hidden = true
+  isConnected = true
+  connectLabel.textContent = 'Wallet verbunden'
+  await recordConnection({ address, chainId, method })
+}
 
 const connectWithTrustExtension = async provider => {
-  injectedProvider = provider;
-  statusEl.textContent = 'Trust Wallet erkannt. Bitte die Verbindungsanfrage in der Erweiterung bestätigen …';
+  injectedProvider = provider
+  statusEl.textContent = 'Trust Wallet erkannt. Bestätige die Kontofreigabe in der Erweiterung …'
+  const accounts = await withTimeout(provider.request({ method: 'eth_requestAccounts' }), 120000,
+    'Trust Wallet hat die Verbindungsanfrage nicht beantwortet.')
+  if (!Array.isArray(accounts) || !accounts[0]) throw new Error('Trust Wallet hat kein Konto freigegeben.')
 
-  // EIP-1193 permission request. The wallet itself displays the approval prompt.
-  const accounts = await withTimeout(
-    provider.request({ method: 'eth_requestAccounts' }),
-    120000,
-    'Trust Wallet hat die Verbindungsanfrage nicht beantwortet.'
-  );
-
-  if (!Array.isArray(accounts) || !accounts[0]) {
-    throw new Error('Trust Wallet hat kein Konto freigegeben.');
-  }
-
-  let chainId = '';
-  try {
-    chainId = await provider.request({ method: 'eth_chainId' });
-  } catch {
-    // The account permission is sufficient to show the address.
-  }
-
+  let chainId = '0x1'
+  try { chainId = await provider.request({ method: 'eth_chainId' }) || '0x1' } catch { /* Optional display info only. */ }
   const handlers = {
-    accountsChanged: nextAccounts => {
+    accountsChanged: async nextAccounts => {
       if (!Array.isArray(nextAccounts) || !nextAccounts[0]) {
-        isConnected = false;
-        connectedArea.hidden = true;
-        accountEl.textContent = '';
-        statusEl.textContent = 'Die Wallet hat die Kontofreigabe zurückgezogen.';
-        connectBtn.textContent = 'Erneut verbinden';
-        return;
+        isConnected = false
+        currentAddress = ''
+        connectedArea.hidden = true
+        connectLabel.textContent = 'Erneut verbinden'
+        showError('Die Wallet hat die Kontofreigabe zurückgezogen.')
+        return
       }
-      accountEl.textContent = nextAccounts[0];
+      if (nextAccounts[0].toLowerCase() !== currentAddress.toLowerCase()) await showConnected(nextAccounts[0], chainId, 'injected')
     },
-    chainChanged: nextChainId => {
-      statusEl.textContent = `Trust Wallet verbunden (Chain ID ${nextChainId}). Keine Transaktion ausgeführt.`;
-    }
-  };
-
-  provider.on?.('accountsChanged', handlers.accountsChanged);
-  provider.on?.('chainChanged', handlers.chainChanged);
-  injectedHandlers = handlers;
-  showConnected(accounts[0], chainId, 'injected');
-};
+    chainChanged: nextChainId => { connectedStatus.textContent = `Trust Wallet · ${chainName(nextChainId)}` }
+  }
+  provider.on?.('accountsChanged', handlers.accountsChanged)
+  provider.on?.('chainChanged', handlers.chainChanged)
+  injectedHandlers = handlers
+  await showConnected(accounts[0], chainId, 'injected')
+}
 
 const connectWithWalletConnect = async () => {
-  qrArea.hidden = false;
-  connectedArea.hidden = true;
-  resetQr();
+  qrArea.hidden = false
+  connectedArea.hidden = true
+  resetQr()
+  statusEl.textContent = '1/3 · Sichere WalletConnect-Verbindung wird vorbereitet …'
+  const activeClient = await getClient()
+  statusEl.textContent = '2/3 · Verbindung wird erstellt …'
+  const result = await withTimeout(activeClient.connect({
+    optionalNamespaces: {
+      eip155: { chains: ['eip155:1'], methods: ['eth_accounts'], events: ['chainChanged', 'accountsChanged'] }
+    }
+  }), 25000, 'WalletConnect konnte keine Relay-Verbindung herstellen. Prüfe Netzwerk und Domain-Freigabe.')
+  uri = result.uri || ''
+  if (!uri) throw new Error('WalletConnect hat keinen Verbindungslink erzeugt.')
 
-  statusEl.textContent = '1/3 – WalletConnect wird initialisiert …';
-  client = await withTimeout(
-    SignClient.init({
-      projectId,
-      metadata: {
-        name: 'Wallet verbinden',
-        description: 'Nur Lesezugriff auf öffentliche Wallet- und Netzwerkinformationen',
-        url: location.origin,
-        icons: []
-      }
-    }),
-    25000,
-    'WalletConnect konnte nicht initialisiert werden. Bitte prüfe die Projekt-ID und die Domain-Freigabe im WalletConnect-Dashboard.'
-  );
+  qrImg.src = await QRCode.toDataURL(uri, { width: 320, margin: 3, errorCorrectionLevel: 'M' })
+  openWalletLink.href = `https://link.trustwallet.com/wc?uri=${encodeURIComponent(uri)}`
+  openWalletLink.hidden = false
+  copyBtn.disabled = false
+  statusEl.textContent = '3/3 · QR-Code bereit. Scanne ihn in deiner Wallet und bestätige die Verbindungsanfrage.'
+  connectLabel.textContent = 'Warte auf Bestätigung …'
 
-  statusEl.textContent = '2/3 – Sichere Verbindung wird vorbereitet …';
-  // Optional EVM namespace: only the read-only eth_accounts method is requested.
-  const result = await withTimeout(
-    client.connect({
-      optionalNamespaces: {
-        eip155: {
-          chains: ['eip155:1'],
-          methods: ['eth_accounts'],
-          events: ['chainChanged', 'accountsChanged']
-        }
-      }
-    }),
-    25000,
-    'WalletConnect konnte keine Verbindung zum Relay aufbauen. Bitte prüfe Netzwerk und Domain-Freigabe.'
-  );
+  session = await withTimeout(result.approval(), approvalTimeoutMs,
+    'Es ist keine Wallet-Bestätigung eingegangen. Erstelle einen neuen QR-Code und versuche es erneut.')
+  const accounts = Object.values(session.namespaces || {}).flatMap(namespace => namespace.accounts || [])
+  const account = accounts.find(value => value.startsWith('eip155:'))
+  if (!account) throw new Error('Die Verbindung wurde bestätigt, aber es wurde kein EVM-Konto freigegeben.')
+  const [namespace, chain, address] = account.split(':')
+  await showConnected(address, `${namespace}:${chain}`, 'walletconnect')
+}
 
-  uri = result.uri || '';
-  if (!uri) throw new Error('WalletConnect hat keinen Verbindungslink erzeugt.');
-
-  qrImg.src = await QRCode.toDataURL(uri, { width: 320, margin: 3, errorCorrectionLevel: 'M' });
-  openWalletLink.href = `https://link.trustwallet.com/wc?uri=${encodeURIComponent(uri)}`;
-  openWalletLink.hidden = false;
-  copyBtn.disabled = false;
-  statusEl.textContent = '3/3 – QR-Code bereit. Scanne ihn in Trust Wallet und bestätige die Verbindungsanfrage.';
-  connectBtn.textContent = 'Auf Wallet-Bestätigung warten …';
-
-  session = await withTimeout(
-    result.approval(),
-    approvalTimeoutMs,
-    'Nach 4 Minuten und 30 Sekunden ist keine Wallet-Bestätigung eingegangen. Erstelle einen neuen QR-Code und bestätige ihn direkt in Trust Wallet.'
-  );
-
-  const namespaces = session.namespaces || {};
-  const accounts = Object.values(namespaces).flatMap(namespace => namespace.accounts || []);
-  const evmAccount = accounts.find(account => account.startsWith('eip155:'));
-  const address = evmAccount ? evmAccount.split(':').slice(2).join(':') : 'Wallet-Verbindung bestätigt';
-  showConnected(address, '', 'walletconnect');
-};
-
+consentCheckbox.addEventListener('change', updateConnectAvailability)
 connectBtn.addEventListener('click', async () => {
-  if (isConnected) return;
-
-  showError('');
-  connectBtn.disabled = true;
-  connectBtn.textContent = 'Wird vorbereitet …';
-  connectedArea.hidden = true;
-  isConnected = false;
-
+  if (isConnected || isBusy || !dashboard || !consentCheckbox.checked) return
+  isBusy = true
+  updateConnectAvailability()
+  showError('')
+  connectLabel.textContent = 'Wird vorbereitet …'
+  connectedArea.hidden = true
+  isConnected = false
   try {
-    const trustProvider = getTrustWalletProvider();
-
-    if (trustProvider) {
-      // Prefer the installed Trust Wallet browser extension on desktop.
-      await connectWithTrustExtension(trustProvider);
-    } else {
-      // On browsers without the extension, fall back to the WalletConnect QR flow.
-      await connectWithWalletConnect();
-    }
-  } catch (e) {
-    const denied = e?.code === 4001;
-    showError(denied
-      ? 'Die Verbindungsanfrage wurde in Trust Wallet abgelehnt.'
-      : (e?.message || 'Verbindung fehlgeschlagen oder abgebrochen.'));
-
-    if (uri && qrImg.src) {
-      statusEl.textContent = 'Wallet-Anfrage noch offen. Prüfe Trust Wallet oder starte einen neuen Versuch.';
-    } else {
-      statusEl.textContent = denied
-        ? 'Keine Verbindung hergestellt.'
-        : 'Verbindung konnte nicht gestartet werden.';
-    }
-    connectBtn.textContent = 'Erneut versuchen';
+    const trustProvider = getTrustWalletProvider()
+    if (trustProvider) await connectWithTrustExtension(trustProvider)
+    else await connectWithWalletConnect()
+  } catch (error) {
+    const denied = error?.code === 4001
+    showError(denied ? 'Die Verbindungsanfrage wurde in der Wallet abgelehnt.' :
+      (error?.message || 'Verbindung fehlgeschlagen oder abgebrochen.'))
+    statusEl.textContent = uri
+      ? 'Die Wallet-Anfrage ist noch offen. Prüfe deine Wallet oder starte einen neuen Versuch.'
+      : 'Es wurde keine Wallet-Verbindung hergestellt.'
+    connectLabel.textContent = 'Erneut versuchen'
   } finally {
-    connectBtn.disabled = false;
+    isBusy = false
+    updateConnectAvailability()
   }
-});
+})
 
 copyBtn.addEventListener('click', async () => {
-  if (!uri) return;
+  if (!uri) return
   try {
-    await navigator.clipboard.writeText(uri);
-    statusEl.textContent = 'WalletConnect-Verbindungslink kopiert.';
-  } catch {
-    showError('Kopieren nicht möglich. Bitte QR-Code scannen oder Trust Wallet öffnen.');
-  }
-});
+    await navigator.clipboard.writeText(uri)
+    statusEl.textContent = 'WalletConnect-Link kopiert.'
+  } catch { showError('Kopieren nicht möglich. Bitte QR-Code scannen oder Trust Wallet öffnen.') }
+})
 
 disconnectBtn.addEventListener('click', async () => {
   try {
     if (client && session) {
-      await client.disconnect({
-        topic: session.topic,
-        reason: { code: 6000, message: 'User disconnected' }
-      });
+      await client.disconnect({ topic: session.topic, reason: { code: 6000, message: 'User disconnected' } })
     }
-    removeInjectedListeners();
-    injectedProvider = undefined;
-    session = undefined;
-    isConnected = false;
-    connectedArea.hidden = true;
-    qrArea.hidden = true;
-    resetQr();
-    connectBtn.textContent = 'Wallet verbinden';
-    statusEl.textContent = 'Wallet-Anzeige auf dieser Seite beendet. Eine erteilte Berechtigung kannst du in Trust Wallet verwalten.';
-  } catch (e) {
-    showError(e?.message || 'Trennen fehlgeschlagen.');
-  }
-});
+    removeInjectedListeners()
+    injectedProvider = undefined
+    session = undefined
+    isConnected = false
+    currentAddress = ''
+    connectedArea.hidden = true
+    qrArea.hidden = true
+    resetQr()
+    connectLabel.textContent = 'Wallet verbinden'
+  } catch (error) { showError(error?.message || 'Trennen fehlgeschlagen.') }
+})
+
+updateConnectAvailability()
