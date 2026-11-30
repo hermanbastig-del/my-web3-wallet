@@ -21,6 +21,7 @@ const errorEl = document.querySelector('#error')
 
 const dashboard = isSupabaseConfigured ? createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY) : null
 let client
+let clientPromise
 let session
 let injectedProvider
 let injectedHandlers
@@ -50,27 +51,37 @@ const updateConnectAvailability = () => {
   else setupMessage.textContent = 'Erst nach deiner Bestätigung in der Wallet wird der Eintrag im Dashboard gespeichert.'
 }
 
-const getClient = async () => {
-  if (client) return client
-  client = await withTimeout(SignClient.init({
-    projectId,
-    metadata: {
-      name: 'Wallet verbinden',
-      description: 'Wallet-Verbindung und private Verbindungsübersicht',
-      url: location.origin,
-      icons: []
-    }
-  }), 25000, 'WalletConnect konnte nicht initialisiert werden. Prüfe Netzwerk und Project ID.')
-  client.on('session_delete', ({ topic }) => {
-    if (session?.topic !== topic) return
-    session = undefined
-    isConnected = false
-    currentAddress = ''
-    connectedArea.hidden = true
-    connectLabel.textContent = 'Wallet verbinden'
-    showError('Die Wallet hat die Verbindung beendet.')
-  })
-  return client
+const getClient = () => {
+  if (client) return Promise.resolve(client)
+  if (!clientPromise) {
+    clientPromise = withTimeout(SignClient.init({
+      projectId,
+      metadata: {
+        name: 'Wallet verbinden',
+        description: 'Wallet-Verbindung und private Verbindungsübersicht',
+        url: location.origin,
+        icons: []
+      }
+    }), 25000, 'WalletConnect konnte nicht initialisiert werden. Prüfe Netzwerk und Project ID.')
+      .then(activeClient => {
+        client = activeClient
+        client.on('session_delete', ({ topic }) => {
+          if (session?.topic !== topic) return
+          session = undefined
+          isConnected = false
+          currentAddress = ''
+          connectedArea.hidden = true
+          connectLabel.textContent = 'Wallet verbinden'
+          showError('Die Wallet hat die Verbindung beendet.')
+        })
+        return client
+      })
+      .catch(error => {
+        clientPromise = undefined
+        throw error
+      })
+  }
+  return clientPromise
 }
 
 const isTrustProvider = provider => Boolean(provider && typeof provider.request === 'function' &&
@@ -83,6 +94,20 @@ const getTrustWalletProvider = () => {
   if (isTrustProvider(injected)) return injected
   const providers = injected?.providers
   return Array.isArray(providers) ? providers.find(isTrustProvider) || null : null
+}
+
+let clientWarmupPromise
+const prepareWalletConnect = () => {
+  if (!consentCheckbox.checked || getTrustWalletProvider() || client || clientWarmupPromise) return
+  setupMessage.textContent = 'WalletConnect wird im Hintergrund vorbereitet …'
+  clientWarmupPromise = getClient()
+    .then(() => {
+      if (consentCheckbox.checked) setupMessage.textContent = 'Bereit. Nach dem Klick erscheint der QR-Code.'
+    })
+    .catch(() => {
+      if (consentCheckbox.checked) setupMessage.textContent = 'WalletConnect konnte nicht vorbereitet werden. Prüfe Netzwerk und Projektfreigabe.'
+    })
+    .finally(() => { clientWarmupPromise = undefined })
 }
 
 const chainName = chainId => {
@@ -202,7 +227,10 @@ const connectWithWalletConnect = async () => {
   await showConnected(address, `${namespace}:${chain}`, 'walletconnect')
 }
 
-consentCheckbox.addEventListener('change', updateConnectAvailability)
+consentCheckbox.addEventListener('change', () => {
+  updateConnectAvailability()
+  if (consentCheckbox.checked) prepareWalletConnect()
+})
 connectBtn.addEventListener('click', async () => {
   if (isConnected || isBusy || !dashboard || !consentCheckbox.checked) return
   isBusy = true
@@ -255,3 +283,4 @@ disconnectBtn.addEventListener('click', async () => {
 })
 
 updateConnectAvailability()
+if (consentCheckbox.checked) prepareWalletConnect()
