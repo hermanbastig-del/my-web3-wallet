@@ -246,7 +246,7 @@ disconnectBtn.addEventListener('click', async () => {
     connectedArea.hidden = true;
     qrArea.hidden = true;
     resetQr();
-    connectBtn.textContent = 'QR-Code erstellen';
+    connectBtn.textContent = 'Wallet verbinden';
     statusEl.textContent = 'Wallet-Anzeige auf dieser Seite beendet. Eine erteilte Berechtigung kannst du in Trust Wallet verwalten.';
   } catch (e) {
     showError(e?.message || 'Trennen fehlgeschlagen.');
