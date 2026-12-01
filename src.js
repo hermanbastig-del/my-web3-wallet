@@ -18,6 +18,10 @@ const syncStatus = document.querySelector('#dashboard-sync-status')
 const accountEl = document.querySelector('#account')
 const disconnectBtn = document.querySelector('#disconnect')
 const errorEl = document.querySelector('#error')
+const balanceAmount = document.querySelector('#balance-amount')
+const balanceStatus = document.querySelector('#balance-status')
+const balanceNetwork = document.querySelector('#balance-network')
+const balanceRefresh = document.querySelector('#balance-refresh')
 
 const dashboard = isSupabaseConfigured ? createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY) : null
 let client
@@ -29,6 +33,8 @@ let uri = ''
 let isConnected = false
 let isBusy = false
 let currentAddress = ''
+let currentChainId = ''
+let activeConnectionMethod = ''
 
 const projectId = 'b13c3dfe7d4f19835eb8828204ca2758'
 const approvalTimeoutMs = 270000
@@ -124,6 +130,51 @@ const normalizedChainId = chainId => {
   return 'eip155:1'
 }
 
+const formatEthBalance = value => {
+  const wei = BigInt(value)
+  const base = 10n ** 18n
+  const whole = (wei / base).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.')
+  const fraction = (wei % base).toString().padStart(18, '0').slice(0, 6).replace(/0+$/, '')
+  return `${whole}${fraction ? `,${fraction}` : ''} ETH`
+}
+
+const loadBalance = async () => {
+  if (!balanceAmount || !currentAddress || !currentChainId) return
+  balanceRefresh.disabled = true
+  balanceAmount.textContent = 'Wird geladen …'
+  balanceNetwork.textContent = chainName(currentChainId)
+  balanceStatus.textContent = 'Nur lesende Abfrage über deine verbundene Wallet …'
+  try {
+    let value
+    if (activeConnectionMethod === 'injected' && injectedProvider) {
+      value = await withTimeout(
+        injectedProvider.request({ method: 'eth_getBalance', params: [currentAddress, 'latest'] }),
+        20000,
+        'Die Wallet-Antwort dauert zu lange.'
+      )
+    } else if (client && session?.topic) {
+      value = await withTimeout(
+        client.request({
+          topic: session.topic,
+          chainId: currentChainId,
+          request: { method: 'eth_getBalance', params: [currentAddress, 'latest'] }
+        }),
+        20000,
+        'Die Wallet-Antwort dauert zu lange.'
+      )
+    } else {
+      throw new Error('Keine aktive Wallet-Verbindung.')
+    }
+    balanceAmount.textContent = formatEthBalance(value)
+    balanceStatus.textContent = `${chainName(currentChainId)} · Gerade aktualisiert · Nur lesend, ohne Signatur.`
+  } catch {
+    balanceAmount.textContent = 'Nicht verfügbar'
+    balanceStatus.textContent = 'Die Wallet hat die Guthabenabfrage nicht beantwortet. Prüfe die Wallet-Verbindung und aktualisiere erneut.'
+  } finally {
+    balanceRefresh.disabled = false
+  }
+}
+
 const resetQr = () => {
   uri = ''
   qrImg.removeAttribute('src')
@@ -158,6 +209,8 @@ const recordConnection = async ({ address, chainId, method }) => {
 
 const showConnected = async (address, chainId, method) => {
   currentAddress = address
+  currentChainId = normalizedChainId(chainId)
+  activeConnectionMethod = method
   accountEl.textContent = address
   connectedStatus.textContent = `${method === 'injected' ? 'Trust Wallet' : 'WalletConnect'} · ${chainName(chainId)}`
   connectedArea.hidden = false
@@ -165,6 +218,7 @@ const showConnected = async (address, chainId, method) => {
   isConnected = true
   connectLabel.textContent = 'Wallet verbunden'
   await recordConnection({ address, chainId, method })
+  void loadBalance()
 }
 
 const connectWithTrustExtension = async provider => {
@@ -188,7 +242,11 @@ const connectWithTrustExtension = async provider => {
       }
       if (nextAccounts[0].toLowerCase() !== currentAddress.toLowerCase()) await showConnected(nextAccounts[0], chainId, 'injected')
     },
-    chainChanged: nextChainId => { connectedStatus.textContent = `Trust Wallet · ${chainName(nextChainId)}` }
+    chainChanged: nextChainId => {
+      currentChainId = normalizedChainId(nextChainId)
+      connectedStatus.textContent = `Trust Wallet · ${chainName(nextChainId)}`
+      void loadBalance()
+    }
   }
   provider.on?.('accountsChanged', handlers.accountsChanged)
   provider.on?.('chainChanged', handlers.chainChanged)
@@ -205,7 +263,7 @@ const connectWithWalletConnect = async () => {
   statusEl.textContent = '2/3 · Verbindung wird erstellt …'
   const result = await withTimeout(activeClient.connect({
     optionalNamespaces: {
-      eip155: { chains: ['eip155:1'], methods: ['eth_accounts'], events: ['chainChanged', 'accountsChanged'] }
+      eip155: { chains: ['eip155:1'], methods: ['eth_accounts', 'eth_getBalance'], events: ['chainChanged', 'accountsChanged'] }
     }
   }), 25000, 'WalletConnect konnte keine Relay-Verbindung herstellen. Prüfe Netzwerk und Domain-Freigabe.')
   uri = result.uri || ''
@@ -263,6 +321,8 @@ connectBtn.addEventListener('click', async () => {
   }
 })
 
+balanceRefresh.addEventListener('click', loadBalance)
+
 copyBtn.addEventListener('click', async () => {
   if (!uri) return
   try {
@@ -281,6 +341,11 @@ disconnectBtn.addEventListener('click', async () => {
     session = undefined
     isConnected = false
     currentAddress = ''
+    currentChainId = ''
+    activeConnectionMethod = ''
+    balanceAmount.textContent = '— ETH'
+    balanceNetwork.textContent = 'Nicht verbunden'
+    balanceStatus.textContent = 'Verbinde deine Wallet, um dein Guthaben zu sehen.'
     connectedArea.hidden = true
     qrArea.hidden = true
     resetQr()
