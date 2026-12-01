@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="Öffentliche Bitcoin- und Ethereum-Adressen nachschlagen: Guthaben, Token und Transaktionen.">
+  <title>ChainScope — Öffentlicher Wallet-Explorer</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="ChainScope Startseite"><span class="brand-icon">C</span><span>CHAIN<span class="brand-light">SCOPE</span></span></a>
+      <div class="top-meta"><span class="live-dot"></span> ÖFFENTLICHE BLOCKCHAIN-DATEN <span class="meta-sep">/</span> NUR LESEN</div>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div class="eyebrow">BLOCKCHAIN EXPLORER <span>01 — LOOKUP</span></div>
+        <h1>Wallets im<br><em>öffentlichen Blick.</em></h1>
+        <p class="lead">Rufe Guthaben, Token-Bestände und aktuelle Transaktionen einer öffentlichen Adresse ab — direkt aus den Blockchain-Explorern.</p>
+      </section>
+
+      <section class="search-panel" aria-labelledby="search-title">
+        <div class="panel-head"><div><div class="eyebrow">ADRESSE NACHSCHLAGEN</div><h2 id="search-title">Wallet suchen</h2></div><span class="readonly-pill">READ ONLY</span></div>
+        <form id="lookup-form">
+          <label for="network">Netzwerk</label>
+          <div class="form-row">
+            <select id="network" name="network" aria-label="Blockchain wählen">
+              <option value="bitcoin">₿&nbsp; Bitcoin</option>
+              <option value="ethereum">◆&nbsp; Ethereum</option>
+            </select>
+            <input id="address" name="address" type="text" spellcheck="false" autocomplete="off" placeholder="Bitcoin- oder Ethereum-Adresse einfügen" aria-label="Öffentliche Wallet-Adresse">
+            <button id="search-button" type="submit"><span>Adresse prüfen</span><span aria-hidden="true">↗</span></button>
+          </div>
+          <div class="form-foot"><span>Nur öffentliche Adressen eingeben. Niemals Seed-Phrase oder privaten Schlüssel.</span><button type="button" class="text-button" id="example-button">Beispiel laden</button></div>
+        </form>
+        <div id="status" class="status" role="status" aria-live="polite" hidden></div>
+      </section>
+
+      <section id="results" class="results" hidden aria-live="polite">
+        <div class="result-top"><div><div class="eyebrow">ERGEBNIS <span id="result-network"></span></div><div class="address-line"><span class="address-mark" id="address-mark">₿</span><code id="result-address"></code><button class="icon-button" id="copy-address" aria-label="Adresse kopieren" title="Adresse kopieren">⧉</button></div></div><a id="explorer-link" class="external-link" target="_blank" rel="noopener noreferrer">Im Explorer öffnen ↗</a></div>
+        <div class="stats-grid">
+          <article class="stat-card balance-card"><div class="stat-label">NATIVES GUTHABEN</div><div class="stat-value" id="native-balance">—</div><div class="stat-caption" id="balance-caption">Aktueller Stand</div></article>
+          <article class="stat-card"><div class="stat-label">TRANSAKTIONEN</div><div class="stat-value" id="tx-count">—</div><div class="stat-caption">In der Explorer-Historie</div></article>
+          <article class="stat-card"><div class="stat-label" id="asset-label">UNBESTÄTIGT</div><div class="stat-value" id="secondary-value">—</div><div class="stat-caption" id="secondary-caption">Offene Aktivität</div></article>
+        </div>
+        <div id="tokens-section" class="data-panel" hidden><div class="data-head"><div><div class="eyebrow">ERC-20</div><h2>Token-Bestände</h2></div><span id="token-count" class="count-pill">0</span></div><div id="tokens-list" class="tokens-list"></div></div>
+        <div class="data-panel"><div class="data-head"><div><div class="eyebrow">ON-CHAIN AKTIVITÄT</div><h2>Letzte Transaktionen</h2></div><span id="tx-period" class="period-pill">Neueste zuerst</span></div><div id="transactions" class="transactions"></div></div>
+        <p class="data-note">Daten werden live von öffentlichen Blockchain-Explorer-APIs geladen. Indexierung und Aktualisierungszeit können je nach Netzwerk variieren.</p>
+      </section>
+
+      <section id="empty-state" class="empty-state">
+        <div class="empty-art"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit-core">⌕</div><span class="orbit-node node-a">₿</span><span class="orbit-node node-b">◆</span></div>
+        <h2>Gib eine Adresse ein,<br>um den Lookup zu starten.</h2>
+        <p>Eine öffentliche Adresse ist keine Wallet-Anmeldung. Der Explorer zeigt nur öffentlich sichtbare On-Chain-Daten.</p>
+      </section>
+    </main>
+
+    <footer><span>CHAINSCOPE <span class="footer-dot">●</span> ÖFFENTLICHE DATEN</span><span>Keine Schlüssel. Keine Transfers. Keine Verwahrung.</span></footer>
+  </div>
+  <script src="./app.js" defer></script>
+</body>
+</html>
+
