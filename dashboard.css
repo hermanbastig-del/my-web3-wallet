@@ -72,3 +72,53 @@ tbody tr:hover{background:#f5fbf7}
 button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #168766;outline-offset:3px}
 @media(max-width:760px){.dash-heading{align-items:flex-start;flex-direction:column;margin-top:27px}.dash-actions{width:100%}.metrics{gap:10px}.metric{padding:16px}.table-heading{align-items:flex-start;flex-direction:column}.search-wrap{width:100%}}
 @media(max-width:560px){.dashboard-shell{width:min(100% - 24px,480px);padding-top:16px}.dash-topbar{align-items:flex-start;padding-bottom:15px}.topbar-actions{align-items:flex-end;flex-direction:column-reverse;gap:9px}.protected-tag{font-size:8px;padding:7px 9px}.back-link{font-size:10px}h1{font-size:27px}.metrics{grid-template-columns:1fr 1fr}.metric:last-child{grid-column:1/-1}.metric strong{font-size:25px}.table-heading{padding:15px}.table-footer{align-items:flex-start;flex-direction:column;padding:12px 15px}.auth-card{margin-top:55px;padding:25px 20px}}
+
+
+/* Walletblick refresh: midnight indigo */
+:root{color-scheme:dark;background:#0b0f18;color:#edf1fa;--ink:#edf1fa;--muted:#a0abc1;--line:#283248;--mint:#b4a7ff;--green:#9682ff;--panel:#131a29;--soft:#182132}
+body{background:radial-gradient(ellipse at 82% -12%,#302856 0,transparent 36%),radial-gradient(ellipse at 5% 90%,#122b39 0,transparent 34%),linear-gradient(180deg,#0b0f18,#0d1320 100%);color:var(--ink)}
+.dash-topbar{border-color:#263047}
+.dash-brand{color:#eef1fa}
+.brand-mark{color:#100d20;background:linear-gradient(145deg,#c1b6ff,#8470f4);box-shadow:0 7px 24px #8e79f444}
+.brand-name small{color:#a7aec4}
+.protected-tag{border-color:#3a3658;color:#d4cbff;background:#1a1930}
+.protected-dot,.dot{background:#75dfc5;box-shadow:0 0 0 3px #75dfc520}
+.back-link{color:#bbc4d7}.back-link:hover{color:#c3b8ff}
+.eyebrow{color:#b4a7ff}
+h1{color:#f3f4fc}
+.muted{color:#9ba8bf}
+.live-pill{color:#8de4ce}
+.quiet-button{border-color:#354057;color:#d6dced;background:#182132}
+.quiet-button:hover{border-color:#7365bb;background:#20283d}
+.metric,.table-card,.auth-card{border-color:#2a3449;background:linear-gradient(155deg,#171f30,#121a28);box-shadow:0 18px 48px #02050b66}
+.metric:after{background:#3a315e}
+.metric span{color:#a5b0c5}
+.metric strong{color:#f1edff}
+.metric small{color:#97a3ba}
+.table-heading{border-color:#283248}
+.table-heading h2{color:#f0f2fb}
+.search-wrap{border-color:#344057;color:#9daaca;background:#0f1725}
+.search-wrap input{color:#eef1fb}.search-wrap input::placeholder{color:#7d89a2}
+.message{color:#f0bb84}
+th{color:#adb8cf;background:#182132}
+td{border-color:#252e42;color:#c0c9d9}
+tbody tr:hover{background:#1b2638}
+.address-cell{color:#d2caff}
+.method-tag{border-color:#443b69;color:#d0c6ff;background:#221e37}
+.network-tag{color:#8fe0d0}
+.copy-button{border-color:#39435b;color:#b1bbd1;background:#20293a}
+.copy-button:hover{border-color:#786ac5;color:#e0d9ff;background:#292445}
+.empty-state{color:#9ca8be}
+.empty-state>span{border-color:#3e385f;color:#c1b5ff;background:#201e34}
+.empty-state strong{color:#e6e9f4}
+.table-footer{border-color:#283248;color:#919eb6;background:#111927}
+.privacy-note{color:#95a2ba}
+.auth-card>p{color:#a0acc2}
+.auth-card code{color:#cfc5ff;background:#24213a}
+.auth-card label{color:#cbd2e2}
+.auth-card input{border-color:#37435b;color:#eef2fb;background:#0e1624}
+.auth-card input:focus{outline-color:#a69aff}
+.primary{color:#120f20;background:linear-gradient(110deg,#c0b4ff,#8977f3);box-shadow:0 8px 22px #7664ec38}
+.auth-note{border-color:#2c3548;color:#a0acc0!important}
+.auth-card .message:not(:empty){color:#ffb6bc}
+button:focus-visible,a:focus-visible,input:focus-visible{outline-color:#c3b7ff}
