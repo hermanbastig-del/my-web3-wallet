@@ -56,3 +56,15 @@ footer a:hover{color:#77dfd2;text-decoration:underline}
 button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #9af4e6;outline-offset:3px}
 @media(max-width:520px){.shell{width:min(100% - 22px,480px);padding-top:17px}.card{padding:26px 21px 19px;border-radius:20px}h1{font-size:27px}.lead{font-size:13px}.steps{gap:4px}.steps li{gap:6px;font-size:9px}.steps li span:first-child{flex-basis:21px;width:21px;height:21px}.consent-box{padding:13px}.read-only{font-size:10px;padding:7px 9px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+
+.balance-card{grid-column:1/-1;margin-top:12px;padding:18px;border:1px solid #335c57;border-radius:16px;background:linear-gradient(145deg,#102b2b,#102320)}
+.balance-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.balance-label{color:#7ee0d1;font-size:9px;font-weight:700;letter-spacing:.14em}
+.balance-card h3{margin:5px 0 0;color:#e5fff7;font-family:Manrope,sans-serif;font-size:16px}
+.balance-network{padding:6px 9px;border:1px solid #37635a;border-radius:999px;color:#b8e3d5;background:#15332d;font-size:10px;font-weight:700}
+.balance-amount{margin:17px 0 4px;color:#f1fff9;font-family:Manrope,sans-serif;font-size:clamp(28px,8vw,38px);font-weight:800;letter-spacing:-.04em;overflow-wrap:anywhere}
+.balance-status{margin:0;color:#a6c8ba;font-size:11px;line-height:1.55}
+.balance-refresh{margin-top:13px;padding:9px 12px;border:1px solid #37635a;border-radius:10px;color:#d9f4e9;background:#18362e;font-size:11px;font-weight:700;cursor:pointer}
+.balance-refresh:hover:not(:disabled){background:#21473c}
+.balance-refresh:disabled{opacity:.55;cursor:wait}
+.balance-card small{display:block;margin-top:12px;color:#8da99c;font-size:10px;line-height:1.5}
