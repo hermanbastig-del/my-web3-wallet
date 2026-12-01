@@ -244,11 +244,17 @@ connectBtn.addEventListener('click', async () => {
     if (trustProvider) await connectWithTrustExtension(trustProvider)
     else await connectWithWalletConnect()
   } catch (error) {
-    const denied = error?.code === 4001
-    showError(denied ? 'Die Verbindungsanfrage wurde in der Wallet abgelehnt.' :
-      (error?.message || 'Verbindung fehlgeschlagen oder abgebrochen.'))
-    statusEl.textContent = uri
-      ? 'Die Wallet-Anfrage ist noch offen. Prüfe deine Wallet oder starte einen neuen Versuch.'
+    const message = String(error?.message || '')
+    const denied = error?.code === 4001 || /user rejected|rejected by user|request rejected/i.test(message)
+    if (uri) {
+      resetQr()
+      qrArea.hidden = true
+    }
+    showError(denied
+      ? 'Die Wallet hat die Verbindungsanfrage abgelehnt. Wähle in der Wallet „Verbinden“ oder „Approve“; es wird keine Transaktion ausgeführt.'
+      : (message || 'Verbindung fehlgeschlagen oder abgebrochen.'))
+    statusEl.textContent = denied
+      ? 'Die Wallet hat abgelehnt. Für einen neuen Versuch erstelle einen frischen QR-Code.'
       : 'Es wurde keine Wallet-Verbindung hergestellt.'
     connectLabel.textContent = 'Erneut versuchen'
   } finally {
