@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://relay.walletconnect.com" crossorigin>
   <link rel="modulepreload" href="https://esm.sh/@walletconnect/sign-client@2.26.0" crossorigin>
   <link rel="modulepreload" href="https://esm.sh/qrcode@1.5.4" crossorigin>
-  <link rel="stylesheet" href="./style.css?v=a604ff98">
+  <link rel="stylesheet" href="./style.css?v=bb510f27">
 </head>
 <body>
   <main class="shell">
@@ -83,9 +83,10 @@
           <label for="send-amount">Betrag in ETH</label>
           <input id="send-amount" type="text" inputmode="decimal" autocomplete="off" placeholder="0,05" aria-describedby="send-status">
           <button id="send-transaction" class="send-button" type="button" disabled>In Trust Wallet prüfen</button>
+<p class="transaction-warning">Eine bestätigte Ethereum-Transaktion ist öffentlich sichtbar und normalerweise nicht rückgängig zu machen. Prüfe Empfänger, Betrag und Gebühren direkt in Trust Wallet.</p>
           <p id="send-status" class="send-status" role="status" aria-live="polite">Verbinde deine Wallet, um einen Transfer vorzubereiten.</p>
           <a id="send-tx-link" class="send-tx-link" hidden target="_blank" rel="noopener noreferrer">Transaktion im Explorer ansehen ↗</a>
-          <small>Trust Wallet zeigt Netzwerk und Gebühren vor dem Absenden. Empfänger, Betrag und Transaktions-ID werden von dieser Seite nicht gespeichert.</small>
+          <small>Trust Wallet zeigt Netzwerk und Gebühren vor dem Absenden. Diese Seite speichert keine Empfänger-, Betrags- oder Hash-Daten. Eine bestätigte Transaktion ist öffentlich auf Ethereum sichtbar.</small>
         </section>
         <p id="dashboard-sync-status" class="sync-status" aria-live="polite"></p>
         <button id="disconnect" class="disconnect" type="button">Verbindung auf dieser Seite beenden</button>
