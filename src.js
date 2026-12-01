@@ -22,6 +22,11 @@ const balanceAmount = document.querySelector('#balance-amount')
 const balanceStatus = document.querySelector('#balance-status')
 const balanceNetwork = document.querySelector('#balance-network')
 const balanceRefresh = document.querySelector('#balance-refresh')
+const sendToInput = document.querySelector('#send-to')
+const sendAmountInput = document.querySelector('#send-amount')
+const sendButton = document.querySelector('#send-transaction')
+const sendStatus = document.querySelector('#send-status')
+const sendTxLink = document.querySelector('#send-tx-link')
 
 const dashboard = isSupabaseConfigured ? createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY) : null
 let client
@@ -32,6 +37,7 @@ let injectedHandlers
 let uri = ''
 let isConnected = false
 let isBusy = false
+let isSending = false
 let currentAddress = ''
 let currentChainId = ''
 let activeConnectionMethod = ''
@@ -76,6 +82,9 @@ const getClient = () => {
           session = undefined
           isConnected = false
           currentAddress = ''
+          currentChainId = ''
+          activeConnectionMethod = ''
+          updateSendAvailability()
           connectedArea.hidden = true
           connectLabel.textContent = 'Wallet verbinden'
           showError('Die Wallet hat die Verbindung beendet.')
@@ -175,6 +184,103 @@ const loadBalance = async () => {
   }
 }
 
+const parseEthAmount = input => {
+  const normalized = String(input).trim().replace(',', '.')
+  if (!/^\d+(?:\.\d{1,18})?$/.test(normalized)) {
+    throw new Error('Gib einen positiven ETH-Betrag mit höchstens 18 Nachkommastellen ein.')
+  }
+  const [whole, fraction = ''] = normalized.split('.')
+  const wei = BigInt(whole) * (10n ** 18n) + BigInt((fraction + '0'.repeat(18)).slice(0, 18))
+  if (wei <= 0n) throw new Error('Der ETH-Betrag muss größer als 0 sein.')
+  return wei
+}
+
+const updateSendAvailability = () => {
+  if (!sendButton) return
+  const onMainnet = currentChainId === 'eip155:1'
+  sendButton.disabled = isSending || !isConnected || !onMainnet
+  if (isConnected && !onMainnet) {
+    sendStatus.textContent = 'Senden ist in dieser Ansicht nur auf Ethereum Mainnet verfügbar.'
+  }
+}
+
+const sendEth = async () => {
+  sendTxLink.hidden = true
+  if (!isConnected || !currentAddress) {
+    sendStatus.textContent = 'Verbinde zuerst deine Wallet.'
+    return
+  }
+  if (currentChainId !== 'eip155:1') {
+    sendStatus.textContent = 'Senden ist nur auf Ethereum Mainnet verfügbar.'
+    return
+  }
+  const recipient = sendToInput.value.trim()
+  if (!/^0x[a-fA-F0-9]{40}$/.test(recipient)) {
+    sendStatus.textContent = 'Gib eine gültige Ethereum-Empfängeradresse mit 0x und 40 Hex-Zeichen ein.'
+    sendToInput.focus()
+    return
+  }
+  let wei
+  try {
+    wei = parseEthAmount(sendAmountInput.value)
+  } catch (error) {
+    sendStatus.textContent = error.message
+    sendAmountInput.focus()
+    return
+  }
+
+  const transaction = {
+    from: currentAddress,
+    to: recipient,
+    value: '0x' + wei.toString(16)
+  }
+  isSending = true
+  sendButton.textContent = 'Warte auf Trust Wallet …'
+  updateSendAvailability()
+  sendStatus.textContent = 'Prüfe Empfänger, Betrag und Gebühren in Trust Wallet. Es wird nichts ohne deine Freigabe gesendet.'
+  try {
+    let txHash
+    if (activeConnectionMethod === 'injected' && injectedProvider) {
+      txHash = await withTimeout(
+        injectedProvider.request({ method: 'eth_sendTransaction', params: [transaction] }),
+        120000,
+        'Trust Wallet hat die Anfrage nicht beantwortet.'
+      )
+    } else if (client && session?.topic) {
+      const sessionMethods = Object.values(session.namespaces || {}).flatMap(namespace => namespace.methods || [])
+      if (!sessionMethods.includes('eth_sendTransaction')) {
+        throw new Error('Diese Wallet-Sitzung erlaubt noch keine ETH-Transferanfrage. Trenne sie und verbinde die Wallet neu.')
+      }
+      txHash = await withTimeout(
+        client.request({
+          topic: session.topic,
+          chainId: currentChainId,
+          request: { method: 'eth_sendTransaction', params: [transaction] }
+        }),
+        120000,
+        'Trust Wallet hat die Anfrage nicht beantwortet.'
+      )
+    } else {
+      throw new Error('Keine aktive Wallet-Verbindung.')
+    }
+    if (typeof txHash !== 'string' || !/^0x[a-fA-F0-9]{64}$/.test(txHash)) {
+      throw new Error('Trust Wallet hat keinen gültigen Transaktions-Hash zurückgegeben.')
+    }
+    sendTxLink.href = 'https://etherscan.io/tx/' + txHash
+    sendTxLink.hidden = false
+    sendStatus.textContent = 'Die Wallet hat die Anfrage angenommen. Die Netzwerkbestätigung kann noch ausstehen.'
+  } catch (error) {
+    const denied = error?.code === 4001 || /user rejected|rejected by user|request rejected/i.test(String(error?.message || ''))
+    sendStatus.textContent = denied
+      ? 'Du hast die Anfrage in Trust Wallet abgelehnt. Es wurde nichts gesendet.'
+      : (error?.message || 'Die Wallet konnte die ETH-Transferanfrage nicht starten.')
+  } finally {
+    isSending = false
+    sendButton.textContent = 'In Trust Wallet prüfen'
+    updateSendAvailability()
+  }
+}
+
 const resetQr = () => {
   uri = ''
   qrImg.removeAttribute('src')
@@ -217,6 +323,13 @@ const showConnected = async (address, chainId, method) => {
   qrArea.hidden = true
   isConnected = true
   connectLabel.textContent = 'Wallet verbunden'
+  sendToInput.value = ''
+  sendAmountInput.value = ''
+  sendTxLink.hidden = true
+  sendStatus.textContent = currentChainId === 'eip155:1'
+    ? 'Ethereum Mainnet · Transfers werden nur nach Bestätigung in Trust Wallet gesendet.'
+    : 'Senden ist in dieser Ansicht nur auf Ethereum Mainnet verfügbar.'
+  updateSendAvailability()
   await recordConnection({ address, chainId, method })
   void loadBalance()
 }
@@ -245,6 +358,7 @@ const connectWithTrustExtension = async provider => {
     chainChanged: nextChainId => {
       currentChainId = normalizedChainId(nextChainId)
       connectedStatus.textContent = `Trust Wallet · ${chainName(nextChainId)}`
+      updateSendAvailability()
       void loadBalance()
     }
   }
@@ -263,7 +377,7 @@ const connectWithWalletConnect = async () => {
   statusEl.textContent = '2/3 · Verbindung wird erstellt …'
   const result = await withTimeout(activeClient.connect({
     optionalNamespaces: {
-      eip155: { chains: ['eip155:1'], methods: ['eth_accounts', 'eth_getBalance'], events: ['chainChanged', 'accountsChanged'] }
+      eip155: { chains: ['eip155:1'], methods: ['eth_accounts', 'eth_getBalance', 'eth_sendTransaction'], events: ['chainChanged', 'accountsChanged'] }
     }
   }), 25000, 'WalletConnect konnte keine Relay-Verbindung herstellen. Prüfe Netzwerk und Domain-Freigabe.')
   uri = result.uri || ''
@@ -322,6 +436,7 @@ connectBtn.addEventListener('click', async () => {
 })
 
 balanceRefresh.addEventListener('click', loadBalance)
+sendButton.addEventListener('click', sendEth)
 
 copyBtn.addEventListener('click', async () => {
   if (!uri) return
@@ -343,6 +458,11 @@ disconnectBtn.addEventListener('click', async () => {
     currentAddress = ''
     currentChainId = ''
     activeConnectionMethod = ''
+    sendToInput.value = ''
+    sendAmountInput.value = ''
+    sendStatus.textContent = 'Verbinde deine Wallet, um einen Transfer vorzubereiten.'
+    sendTxLink.hidden = true
+    updateSendAvailability()
     balanceAmount.textContent = '— ETH'
     balanceNetwork.textContent = 'Nicht verbunden'
     balanceStatus.textContent = 'Verbinde deine Wallet, um dein Guthaben zu sehen.'
