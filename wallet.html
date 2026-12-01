@@ -24,7 +24,7 @@
     <section class="card" aria-labelledby="page-title">
       <div class="eyebrow">ETHEREUM · EVM</div>
       <h1 id="page-title">Wallet verbinden</h1>
-      <p class="lead">Nutze deine Trust-Wallet-Erweiterung oder verbinde dein Smartphone bequem per QR-Code.</p>
+      <p class="lead">Verbinde deine Wallet und sieh danach dein natives ETH-Guthaben in einer privaten, nur lesenden Übersicht.</p>
       <ol class="steps" aria-label="Ablauf">
         <li><span>1</span><span>Wallet wählen</span></li>
         <li><span>2</span><span>In der Wallet bestätigen</span></li>
@@ -34,7 +34,7 @@
         <p>Für das Dashboard werden deine <strong>öffentliche Wallet-Adresse</strong>, das Netzwerk, die Verbindungsart und der Zeitpunkt gespeichert. Nur angemeldete Dashboard-Admins können die Einträge sehen; sie bleiben dort, bis ein Admin sie löscht.</p>
         <label class="consent-label" for="dashboard-consent">
           <input id="dashboard-consent" type="checkbox">
-          <span>Ich stimme zu, diese Verbindungsdaten im Dashboard zu speichern.</span>
+          <span>Ich stimme zu, diese Verbindungsdaten im Admin-Dashboard zu speichern. Der Guthabenbetrag wird nicht gespeichert.</span>
         </label>
       </div>
       <button id="connect" class="primary" type="button" disabled>
@@ -55,6 +55,19 @@
         <div><h2>Wallet verbunden</h2><p id="connected-status" class="connected-status"></p></div>
         <div class="address-label">ÖFFENTLICHE ADRESSE</div>
         <p id="account" class="account"></p>
+        <section class="balance-card" aria-label="Wallet-Guthaben">
+          <div class="balance-card-top">
+            <div>
+              <div class="balance-label">DEIN WALLET-DASHBOARD</div>
+              <h3>ETH-Guthaben</h3>
+            </div>
+            <span id="balance-network" class="balance-network">Ethereum Mainnet</span>
+          </div>
+          <p id="balance-amount" class="balance-amount">Wird geladen …</p>
+          <p id="balance-status" class="balance-status" role="status" aria-live="polite">Das Guthaben wird nur lesend abgefragt.</p>
+          <button id="balance-refresh" class="balance-refresh" type="button">↻ Kontostand aktualisieren</button>
+          <small>Zeigt natives ETH auf dem verbundenen Netzwerk. Tokenbestände und andere Netzwerke sind nicht enthalten.</small>
+        </section>
         <p id="dashboard-sync-status" class="sync-status" aria-live="polite"></p>
         <button id="disconnect" class="disconnect" type="button">Verbindung auf dieser Seite beenden</button>
       </section>
