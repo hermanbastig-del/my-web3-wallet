@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b1220">
-  <meta name="description" content="Verbinde deine Ethereum-Wallet über WalletConnect.">
-  <title>Wallet sicher verbinden</title>
+  <meta name="description" content="Wallet-Dashboard für ETH-Guthaben und manuell bestätigte ETH-Transfers.">
+  <title>NEXA | Wallet-Dashboard</title>
   <link rel="preconnect" href="https://esm.sh" crossorigin>
   <link rel="preconnect" href="https://relay.walletconnect.com" crossorigin>
   <link rel="modulepreload" href="https://esm.sh/@walletconnect/sign-client@2.26.0" crossorigin>
@@ -19,12 +19,12 @@
         <span class="brand-mark" aria-hidden="true">W</span>
         <span>WalletConnect</span>
       </a>
-      <span class="read-only"><span class="dot"></span> Keine Transaktionen</span>
+      <span class="read-only"><span class="dot"></span> Nur nach Wallet-Freigabe</span>
     </header>
     <section class="card" aria-labelledby="page-title">
       <div class="eyebrow">ETHEREUM · EVM</div>
-      <h1 id="page-title">Wallet verbinden</h1>
-      <p class="lead">Verbinde deine Wallet und sieh danach dein natives ETH-Guthaben in einer privaten, nur lesenden Übersicht.</p>
+      <h1 id="page-title">Wallet-Dashboard</h1>
+      <p class="lead">Prüfe dein ETH-Guthaben und sende bei Bedarf ETH. Jeder Transfer muss einzeln in deiner Wallet geprüft und bestätigt werden.</p>
       <ol class="steps" aria-label="Ablauf">
         <li><span>1</span><span>Wallet wählen</span></li>
         <li><span>2</span><span>In der Wallet bestätigen</span></li>
@@ -37,6 +37,7 @@
           <span>Ich stimme zu, diese Verbindungsdaten im Admin-Dashboard zu speichern. Der Guthabenbetrag wird nicht gespeichert.</span>
         </label>
       </div>
+      <p class="transfer-note">Die Verbindung erlaubt Konto- und Guthabenanzeige sowie ETH-Transferanfragen. Das Häkchen oben gilt nur für die Speicherung der Verbindungsdaten. Jeder Transfer braucht zusätzlich deine Bestätigung in Trust Wallet.</p>
       <button id="connect" class="primary" type="button" disabled>
         <span class="wallet-symbol" aria-hidden="true">◈</span>
         <span id="connect-label">Wallet verbinden</span>
@@ -66,7 +67,25 @@
           <p id="balance-amount" class="balance-amount">Wird geladen …</p>
           <p id="balance-status" class="balance-status" role="status" aria-live="polite">Das Guthaben wird nur lesend abgefragt.</p>
           <button id="balance-refresh" class="balance-refresh" type="button">↻ Kontostand aktualisieren</button>
-          <small>Zeigt natives ETH auf dem verbundenen Netzwerk. Tokenbestände und andere Netzwerke sind nicht enthalten.</small>
+          <small>Zeigt natives ETH auf Ethereum Mainnet. Tokenbestände und andere Netzwerke sind nicht enthalten.</small>
+        </section>
+        <section class="send-card" aria-labelledby="send-heading">
+          <div class="send-card-top">
+            <div>
+              <div class="balance-label">ETHEREUM MAINNET</div>
+              <h3 id="send-heading">ETH senden</h3>
+            </div>
+            <span class="send-badge">Wallet bestätigt</span>
+          </div>
+          <p class="send-description">Trage Empfänger und Betrag ein. Beim Klick wird eine Anfrage an Trust Wallet gesendet; sie wird erst nach deiner Prüfung und Bestätigung dort ausgeführt.</p>
+          <label for="send-to">Empfängeradresse</label>
+          <input id="send-to" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="42" placeholder="0x…" aria-describedby="send-status">
+          <label for="send-amount">Betrag in ETH</label>
+          <input id="send-amount" type="text" inputmode="decimal" autocomplete="off" placeholder="0,05" aria-describedby="send-status">
+          <button id="send-transaction" class="send-button" type="button" disabled>In Trust Wallet prüfen</button>
+          <p id="send-status" class="send-status" role="status" aria-live="polite">Verbinde deine Wallet, um einen Transfer vorzubereiten.</p>
+          <a id="send-tx-link" class="send-tx-link" hidden target="_blank" rel="noopener noreferrer">Transaktion im Explorer ansehen ↗</a>
+          <small>Trust Wallet zeigt Netzwerk und Gebühren vor dem Absenden. Empfänger, Betrag und Transaktions-ID werden von dieser Seite nicht gespeichert.</small>
         </section>
         <p id="dashboard-sync-status" class="sync-status" aria-live="polite"></p>
         <button id="disconnect" class="disconnect" type="button">Verbindung auf dieser Seite beenden</button>
@@ -74,9 +93,9 @@
       <div id="error" class="error" role="alert" hidden></div>
       <aside class="security">
         <span class="shield" aria-hidden="true">✓</span>
-        <p><strong>Deine Schlüssel bleiben bei dir.</strong> Diese Seite fragt niemals nach deiner Recovery Phrase oder deinem privaten Schlüssel. Es werden keine Signaturen angefordert und keine Transaktionen ausgeführt.</p>
+        <p><strong>Deine Schlüssel bleiben bei dir.</strong> Gib niemals Recovery Phrase oder privaten Schlüssel ein. ETH wird nur gesendet, wenn du Empfänger, Betrag und Gebühren in Trust Wallet prüfst und dort bestätigst.</p>
       </aside>
-      <footer><span>WalletConnect</span><span>Öffentliche Verbindungsdaten</span><a href="./dashboard.html">Admin-Dashboard</a></footer>
+      <footer><span>NEXA Wallet</span><span>ETH · Ethereum Mainnet</span><a href="./dashboard.html">Admin-Dashboard</a></footer>
     </section>
   </main>
   <script type="module" src="./src.js"></script>
