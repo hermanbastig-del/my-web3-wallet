@@ -3,16 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#08111f">
-  <meta name="description" content="Privates Dashboard für Wallet-Verbindungen.">
-  <title>Wallet-Dashboard</title>
+  <meta name="theme-color" content="#f4f7f5">
+  <meta name="description" content="NEXA Wallet-Dashboard – privates Verbindungsprotokoll.">
+  <title>NEXA | Wallet-Dashboard</title>
   <link rel="stylesheet" href="./dashboard.css">
 </head>
 <body>
   <main class="dashboard-shell">
     <header class="dash-topbar">
-      <a class="dash-brand" href="./"><span class="brand-mark">W</span><span>WalletConnect <small>ADMIN</small></span></a>
-      <a class="back-link" href="./">← Zur Verbindungsseite</a>
+      <a class="dash-brand" href="./" aria-label="NEXA Startseite">
+        <span class="brand-mark">N</span><span class="brand-name">NEXA<small>WALLET</small></span>
+      </a>
+      <div class="topbar-actions">
+        <span class="protected-tag"><span class="protected-dot"></span> PRIVATER BEREICH</span>
+        <a class="back-link" href="./wallet.html">← Zur Wallet-Seite</a>
+      </div>
     </header>
 
     <section id="setup-panel" class="auth-card" hidden>
@@ -22,8 +27,8 @@
     </section>
 
     <section id="login-panel" class="auth-card" hidden>
-      <div class="eyebrow">PRIVATER BEREICH</div>
-      <h1>Admin-Anmeldung</h1>
+      <div class="eyebrow">NEXA / SICHERER ZUGANG</div>
+      <h1>Dashboard öffnen</h1>
       <p class="muted">Melde dich mit einem sicheren Einmal-Link an. Ein Passwort wird nicht abgefragt.</p>
       <form id="login-form">
         <label for="email">Freigegebene Admin-E-Mail</label>
@@ -31,12 +36,12 @@
         <button id="login-button" class="primary" type="submit">Einmal-Link senden <span>→</span></button>
       </form>
       <p id="login-message" class="message" role="status" aria-live="polite"></p>
-      <p class="auth-note">Nur Admin-Konten, die in Supabase freigegeben wurden, können Wallet-Einträge sehen.</p>
+      <p class="auth-note">Zugriff haben nur E-Mail-Adressen, die für dieses Admin-Dashboard freigegeben wurden.</p>
     </section>
 
     <section id="dashboard-panel" hidden>
       <div class="dash-heading">
-        <div><div class="eyebrow">PRIVATE VERBINDUNGSÜBERSICHT</div><h1>Wallet-Dashboard</h1><p class="muted">Bestätigte Wallet-Verbindungen, die Besucher mit Datenspeicherung freigegeben haben.</p></div>
+        <div><div class="eyebrow">NEXA / PRIVATE WALLET-ÜBERSICHT</div><h1>Wallet-Dashboard</h1><p class="muted">Bestätigte Wallet-Verbindungen, die Besucher mit Datenspeicherung freigegeben haben.</p></div>
         <div class="dash-actions"><span class="live-pill"><span class="dot"></span> Aktualisiert</span><button id="refresh" class="quiet-button" type="button">↻ Aktualisieren</button><button id="logout" class="quiet-button" type="button">Abmelden</button></div>
       </div>
 
@@ -47,7 +52,7 @@
       </div>
 
       <section class="table-card">
-        <div class="table-heading"><div><h2>Verbindungsereignisse</h2><p id="updated-at" class="muted">Wird geladen …</p></div><label class="search-wrap"><span aria-hidden="true">⌕</span><input id="filter" type="search" placeholder="Adresse filtern" aria-label="Wallet-Adresse filtern"></label></div>
+        <div class="table-heading"><div><h2>Verbindungsprotokoll</h2><p id="updated-at" class="muted">Wird geladen …</p></div><label class="search-wrap"><span aria-hidden="true">⌕</span><input id="filter" type="search" placeholder="Adresse filtern" aria-label="Wallet-Adresse filtern"></label></div>
         <p id="data-message" class="message" role="status" aria-live="polite"></p>
         <div class="table-scroll">
           <table>
@@ -58,7 +63,7 @@
         <div id="empty-state" class="empty-state" hidden><span>◈</span><strong>Noch keine Verbindungen</strong><p>Bestätigte Verbindungen erscheinen hier, sobald Besucher der Speicherung zugestimmt haben.</p></div>
         <div class="table-footer"><span id="row-count">0 Einträge</span><span>Neue Ereignisse werden automatisch geladen.</span></div>
       </section>
-      <p class="privacy-note">Die Tabelle zeigt vom Browser gemeldete öffentliche Adressen und Verbindungszeitpunkte. Ohne Signatur wird die Eigentümerschaft nicht kryptografisch nachgewiesen. Das Dashboard zeigt keine Guthaben oder Transaktionen.</p>
+      <p class="privacy-note">Die Tabelle zeigt vom Browser gemeldete öffentliche Adressen und Verbindungszeitpunkte. Ohne Signatur wird die Eigentümerschaft nicht kryptografisch nachgewiesen. Diese Seite zeigt Verbindungsereignisse, keine Guthaben oder Transaktionen.</p>
     </section>
   </main>
   <script type="module" src="./dashboard.js"></script>
