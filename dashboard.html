@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f4f7f5">
-  <meta name="description" content="NEXA Wallet-Dashboard – privates Verbindungsprotokoll.">
-  <title>NEXA | Wallet-Dashboard</title>
-  <link rel="stylesheet" href="./dashboard.css?v=57b343ee">
+  <meta name="theme-color" content="#0b0f18">
+  <meta name="description" content="Walletblick – private Übersicht freigegebener Wallet-Verbindungen.">
+  <title>Walletblick | Private Wallet-Übersicht</title>
+  <link rel="stylesheet" href="./dashboard.css?v=533a5b87">
 </head>
 <body>
   <main class="dashboard-shell">
     <header class="dash-topbar">
-      <a class="dash-brand" href="./" aria-label="NEXA Startseite">
-        <span class="brand-mark">N</span><span class="brand-name">NEXA<small>WALLET</small></span>
+      <a class="dash-brand" href="./wallet.html" aria-label="Walletblick Wallet-Seite">
+        <span class="brand-mark">W</span><span class="brand-name">Walletblick<small>PRIVAT</small></span>
       </a>
       <div class="topbar-actions">
         <span class="protected-tag"><span class="protected-dot"></span> PRIVATER BEREICH</span>
@@ -27,7 +27,7 @@
     </section>
 
     <section id="login-panel" class="auth-card" hidden>
-      <div class="eyebrow">NEXA / SICHERER ZUGANG</div>
+      <div class="eyebrow">WALLETBLICK / SICHERER ZUGANG</div>
       <h1>Dashboard öffnen</h1>
       <p class="muted">Melde dich mit einem sicheren Einmal-Link an. Ein Passwort wird nicht abgefragt.</p>
       <form id="login-form">
@@ -41,7 +41,7 @@
 
     <section id="dashboard-panel" hidden>
       <div class="dash-heading">
-        <div><div class="eyebrow">NEXA / PRIVATE WALLET-ÜBERSICHT</div><h1>Wallet-Dashboard</h1><p class="muted">Bestätigte Wallet-Verbindungen, die Besucher mit Datenspeicherung freigegeben haben.</p></div>
+        <div><div class="eyebrow">WALLETBLICK / PRIVATE ÜBERSICHT</div><h1>Wallet-Verbindungen</h1><p class="muted">Bestätigte Wallet-Verbindungen, die Besucher mit Datenspeicherung freigegeben haben.</p></div>
         <div class="dash-actions"><span class="live-pill"><span class="dot"></span> Aktualisiert</span><button id="refresh" class="quiet-button" type="button">↻ Aktualisieren</button><button id="logout" class="quiet-button" type="button">Abmelden</button></div>
       </div>
 
