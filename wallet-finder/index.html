@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="Read-only Dashboard zum Beobachten eigener oder autorisierter Bitcoin- und Ethereum-Adressen.">
+  <title>ChainScope — Wallet-Dashboard</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="https://telegram.org/js/telegram-web-app.js?65"></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="ChainScope Startseite"><span class="brand-icon">C</span><span>CHAIN<span class="brand-light">SCOPE</span></span></a>
+      <div class="top-meta"><span class="live-dot"></span> ÖFFENTLICHE BLOCKCHAIN-DATEN <span class="meta-sep">/</span> <span id="miniapp-status">NUR LESEN</span></div>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div class="eyebrow">WALLET-DASHBOARD <span>01 — WATCHLIST</span></div>
+        <h1>Deine Wallets.<br><em>Klar im Blick.</em></h1>
+        <p class="lead">Füge Adressen hinzu, die dir gehören oder für die du autorisiert bist. ChainScope aktualisiert ihre öffentlichen Guthaben und öffnet Details direkt im Explorer.</p>
+      </section>
+
+      <section class="search-panel" aria-labelledby="search-title">
+        <div class="panel-head"><div><div class="eyebrow">WATCHLIST ERWEITERN</div><h2 id="search-title">Adresse hinzufügen</h2></div><span class="readonly-pill">READ ONLY</span></div>
+        <form id="lookup-form">
+          <label for="network">Netzwerk</label>
+          <div class="form-row">
+            <select id="network" name="network" aria-label="Blockchain wählen">
+              <option value="bitcoin">₿&nbsp; Bitcoin</option>
+              <option value="ethereum">◆&nbsp; Ethereum</option>
+            </select>
+            <input id="address" name="address" type="text" spellcheck="false" autocomplete="off" placeholder="Bitcoin-Adresse einfügen" aria-label="Öffentliche Wallet-Adresse">
+            <button id="search-button" type="submit"><span>Hinzufügen &amp; prüfen</span><span aria-hidden="true">↗</span></button>
+          </div>
+          <div class="form-foot"><span>Nur eigene oder autorisierte Adressen. Niemals Seed-Phrase oder privaten Schlüssel.</span><button type="button" class="text-button" id="example-button">Bitcoin-Adresse laden</button></div>
+        </form>
+        <div id="status" class="status" role="status" aria-live="polite" hidden></div>
+      </section>
+
+      <section class="watchlist-section" aria-labelledby="watchlist-title">
+        <div class="watchlist-head"><div><div class="eyebrow">DEINE ADRESSEN <span id="watchlist-count">0 / 25</span></div><h2 id="watchlist-title">Watchlist</h2></div><button type="button" id="refresh-all" class="refresh-button"><span aria-hidden="true">↻</span> Aktualisieren</button></div>
+        <div id="watchlist-list" class="watchlist-grid"></div>
+        <div id="watchlist-empty" class="watchlist-empty"><span class="empty-plus">＋</span><div><b>Noch keine Adresse gespeichert</b><p>Füge oben eine konkrete öffentliche Adresse hinzu.</p></div></div>
+        <p class="data-note">Die Watchlist speichert nur Netzwerknamen und öffentliche Adressen. Außerhalb von Telegram bleibt sie in diesem Browser; in Telegram wird zusätzlich CloudStorage verwendet, sofern verfügbar.</p>
+      </section>
+
+      <section id="results" class="results" hidden aria-live="polite">
+        <div class="result-top"><div><div class="eyebrow">ADRESSDETAILS <span id="result-network"></span></div><div class="address-line"><span class="address-mark" id="address-mark">₿</span><code id="result-address"></code><button class="icon-button" id="copy-address" aria-label="Adresse kopieren" title="Adresse kopieren">⧉</button></div></div><a id="explorer-link" class="external-link" target="_blank" rel="noopener noreferrer">Im Explorer öffnen ↗</a></div>
+        <div class="stats-grid">
+          <article class="stat-card balance-card"><div class="stat-label">NATIVES GUTHABEN</div><div class="stat-value" id="native-balance">—</div><div class="stat-caption" id="balance-caption">Aktueller Stand</div></article>
+          <article class="stat-card"><div class="stat-label">TRANSAKTIONEN</div><div class="stat-value" id="tx-count">—</div><div class="stat-caption">In der Explorer-Historie</div></article>
+          <article class="stat-card"><div class="stat-label" id="asset-label">UNBESTÄTIGT</div><div class="stat-value" id="secondary-value">—</div><div class="stat-caption" id="secondary-caption">Offene Aktivität</div></article>
+        </div>
+        <div id="tokens-section" class="data-panel" hidden><div class="data-head"><div><div class="eyebrow">ERC-20</div><h2>Token-Bestände</h2></div><span id="token-count" class="count-pill">0</span></div><div id="tokens-list" class="tokens-list"></div></div>
+        <div class="data-panel"><div class="data-head"><div><div class="eyebrow">ON-CHAIN AKTIVITÄT</div><h2>Letzte Transaktionen</h2></div><span id="tx-period" class="period-pill">Neueste zuerst</span></div><div id="transactions" class="transactions"></div></div>
+        <p class="data-note">Daten werden live von öffentlichen Blockchain-Explorer-APIs geladen. Indexierung und Aktualisierungszeit können je nach Netzwerk variieren.</p>
+      </section>
+    </main>
+
+    <footer><span>CHAINSCOPE <span class="footer-dot">●</span> ÖFFENTLICHE DATEN</span><span>Keine Schlüssel. Keine Transfers. Keine Verwahrung.</span></footer>
+  </div>
+</body>
+</html>
+
