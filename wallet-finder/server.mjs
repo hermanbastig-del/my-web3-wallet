@@ -22,7 +22,7 @@ createServer(async (req, res) => {
       'Content-Type': types[extname(file)] || 'application/octet-stream',
       'X-Content-Type-Options': 'nosniff',
       'Referrer-Policy': 'no-referrer',
-      'Content-Security-Policy': "default-src 'self'; connect-src https://mempool.space https://eth.blockscout.com; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src https://fonts.gstatic.com; img-src 'self' data:; script-src 'self'; base-uri 'none'; frame-ancestors 'none'"
+      'Content-Security-Policy': "default-src 'self'; connect-src https://mempool.space https://eth.blockscout.com; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src https://fonts.gstatic.com; img-src 'self' data:; script-src 'self' https://telegram.org; base-uri 'none'; frame-ancestors 'none'"
     });
     res.end(body);
   } catch {
