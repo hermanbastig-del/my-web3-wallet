@@ -45,11 +45,16 @@ test("renders BTC, ETH and verified Ethereum USDT from simulated explorer data",
   const original = {
     document: globalThis.document,
     window: globalThis.window,
-    localStorage: globalThis.localStorage,
+    localStorage: Object.getOwnPropertyDescriptor(globalThis, "localStorage"),
     fetch: globalThis.fetch
   };
   t.after(() => {
     for (const [key, value] of Object.entries(original)) {
+      if (key === "localStorage") {
+        if (value) Object.defineProperty(globalThis, key, value);
+        else delete globalThis[key];
+        continue;
+      }
       if (value === undefined) delete globalThis[key];
       else globalThis[key] = value;
     }
@@ -69,10 +74,10 @@ test("renders BTC, ETH and verified Ethereum USDT from simulated explorer data",
     Telegram: null,
     setTimeout(callback) { callback(); return 0; }
   };
-  globalThis.localStorage = {
+  Object.defineProperty(globalThis, "localStorage", { configurable: true, writable: true, value: {
     getItem(key) { return storage.get(key) ?? null; },
     setItem(key, value) { storage.set(key, String(value)); }
-  };
+  } });
   globalThis.fetch = async url => {
     requests.push(String(url));
     if (String(url).includes("mempool.space/api/address/")) {
