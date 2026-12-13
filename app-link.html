@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="Walletblick als App-Link teilen oder per QR öffnen.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Walletblick">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/walletblick.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css?v=95e57ac2">
+  <title>Walletblick | App-Link teilen</title>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="./wallet.html" aria-label="Walletblick Dashboard">
+        <span class="brand-mark" aria-hidden="true">W</span><span>Walletblick</span>
+      </a>
+      <a class="secondary" href="./wallet.html">Dashboard öffnen</a>
+    </header>
+    <section class="card">
+      <div class="eyebrow">WALLETBLICK · APP-LINK</div>
+      <h1>Walletblick teilen</h1>
+      <p class="lead">Scanne den QR-Code mit deiner Handy-Kamera, um Walletblick zu öffnen. Der QR-Code enthält nur den Link zur App.</p>
+      <section class="receive-card app-link-qr" aria-labelledby="share-heading">
+        <h2 id="share-heading">App-Link</h2>
+        <p>Der QR-Code öffnet das Wallet-Dashboard. Für WalletConnect erzeugt das Dashboard anschließend einen eigenen, kurzlebigen Verbindungscode.</p>
+        <a id="open-app-link" href="./wallet.html" aria-label="Walletblick-Dashboard öffnen">
+          <img id="receive-qr" alt="QR-Code zum Walletblick-Dashboard">
+        </a>
+        <code id="app-url">https://hermanbastig-del.github.io/my-web3-wallet/wallet.html</code>
+        <div class="panel-actions">
+          <button id="copy-app-link" class="quick-action" type="button">Link kopieren</button>
+          <a id="download-app-qr" class="quick-action" download="walletblick-app-link.png">QR-Bild speichern</a>
+        </div>
+        <p id="share-status" role="status" aria-live="polite">QR-Code wird vorbereitet …</p>
+        <small>Wallet-Verbindungen und Transaktionen müssen immer in der Wallet bestätigt werden.</small>
+      </section>
+      <footer><span>Walletblick</span><a href="./wallet.html">Dashboard</a></footer>
+    </section>
+  </main>
+  <script type="module">
+    import QRCode from 'https://esm.sh/qrcode@1.5.4'
+    const appUrl = new URL('./wallet.html', location.href).href
+    const qr = document.querySelector('#receive-qr')
+    const openLink = document.querySelector('#open-app-link')
+    const urlText = document.querySelector('#app-url')
+    const downloadLink = document.querySelector('#download-app-qr')
+    const status = document.querySelector('#share-status')
+    const copyButton = document.querySelector('#copy-app-link')
+    openLink.href = appUrl
+    urlText.textContent = appUrl
+    try {
+      const dataUrl = await QRCode.toDataURL(appUrl, { width: 512, margin: 2, errorCorrectionLevel: 'H' })
+      qr.src = dataUrl
+      downloadLink.href = dataUrl
+      status.textContent = 'Bereit. Scanne den Code oder speichere das QR-Bild.'
+    } catch {
+      status.textContent = 'Der QR-Code konnte nicht geladen werden. Nutze den App-Link oben.'
+    }
+    copyButton.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(appUrl)
+        status.textContent = 'App-Link kopiert.'
+      } catch {
+        status.textContent = 'Kopieren nicht möglich. Markiere den App-Link und kopiere ihn manuell.'
+      }
+    })
+  </script>
+</body>
+</html>
