@@ -84,8 +84,8 @@ const getClient = () => {
     clientPromise = withTimeout(SignClient.init({
       projectId,
       metadata: {
-        name: 'Wallet verbinden',
-        description: 'Wallet-Verbindung und private Verbindungsübersicht',
+        name: 'Walletblick',
+        description: 'Walletblick ETH-Dashboard',
         url: location.origin,
         icons: []
       }
@@ -434,7 +434,7 @@ const connectWithWalletConnect = async () => {
   openWalletLink.href = `https://link.trustwallet.com/wc?uri=${encodeURIComponent(uri)}`
   openWalletLink.hidden = false
   copyBtn.disabled = false
-  statusEl.textContent = '3/3 · QR-Code bereit. Scanne ihn in deiner Wallet und bestätige die Verbindungsanfrage.'
+  statusEl.textContent = 'Öffne Trust Wallet auf einem zweiten Gerät, tippe auf „Scannen“, erfasse diesen QR-Code und bestätige die Verbindungsanfrage in der App.'
   connectLabel.textContent = 'Warte auf Bestätigung …'
 
   session = await withTimeout(result.approval(), approvalTimeoutMs,
