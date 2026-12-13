@@ -31,23 +31,23 @@
         <li><span>3</span><span>Verbindung steht</span></li>
       </ol>
       <div class="consent-box">
-        <p>Für das Dashboard werden deine <strong>öffentliche Wallet-Adresse</strong>, das Netzwerk, die Verbindungsart und der Zeitpunkt gespeichert. Nur angemeldete Dashboard-Admins können die Einträge sehen; sie bleiben dort, bis ein Admin sie löscht.</p>
+        <p><strong>Optional:</strong> Wenn du zustimmst, werden deine <strong>öffentliche Wallet-Adresse</strong>, das Netzwerk, die Verbindungsart und der Zeitpunkt im privaten Admin-Dashboard gespeichert. Ohne Häkchen werden keine Verbindungsdaten gespeichert. Der ETH-Guthabenbetrag wird dort nicht gespeichert.</p>
         <label class="consent-label" for="dashboard-consent">
           <input id="dashboard-consent" type="checkbox">
-          <span>Ich stimme zu, diese Verbindungsdaten im Admin-Dashboard zu speichern. Der Guthabenbetrag wird nicht gespeichert.</span>
+          <span>Ich stimme zu, diese Verbindungsdaten im Admin-Dashboard zu speichern.</span>
         </label>
       </div>
       <p class="transfer-note">Die Verbindung erlaubt Konto- und Guthabenanzeige sowie ETH-Transferanfragen. Das Häkchen oben gilt nur für die Speicherung der Verbindungsdaten. Jeder Transfer braucht zusätzlich deine Bestätigung in Trust Wallet.</p>
-      <button id="connect" class="primary" type="button" disabled>
+      <button id="connect" class="primary" type="button">
         <span class="wallet-symbol" aria-hidden="true">◈</span>
         <span id="connect-label">Wallet verbinden</span>
         <span class="button-arrow" aria-hidden="true">→</span>
       </button>
-      <p id="setup-message" class="setup-message" role="status">Dashboard wird eingerichtet.</p>
+      <p id="setup-message" class="setup-message" role="status">Klicke auf „Wallet verbinden“, scanne den QR-Code und bestätige in der Wallet. Danach erscheint die Verbindung hier automatisch.</p>
       <section id="qr-area" class="qr-panel" hidden aria-live="polite">
         <div class="panel-heading"><span class="loader" aria-hidden="true"></span><span>Mit WalletConnect verbinden</span></div>
         <img id="qr" alt="WalletConnect-Verbindungs-QR-Code">
-        <p id="status" class="status" role="status">Verbindung wird vorbereitet …</p>
+        <p id="status" class="status" role="status">Nach dem Scan bestätige die Verbindungsanfrage in deiner Wallet. Danach erscheint das Dashboard hier automatisch.</p>
         <a id="open-wallet" class="secondary" hidden rel="noopener noreferrer">In Trust Wallet öffnen</a>
         <button id="copy" class="copy-link" type="button" disabled>Verbindungslink kopieren</button>
       </section>
@@ -99,6 +99,6 @@
       <footer><span>Walletblick</span><span>ETH · Ethereum Mainnet</span><a href="./dashboard.html">Admin-Dashboard</a></footer>
     </section>
   </main>
-  <script type="module" src="./src.js?v=233fd886"></script>
+  <script type="module" src="./src.js?v=7132b36c"></script>
 </body>
 </html>
