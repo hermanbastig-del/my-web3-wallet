@@ -73,11 +73,11 @@ const updateConnectAvailability = () => {
   const consentGiven = consentCheckbox.checked
   connectBtn.disabled = isBusy || isConnected
   if (consentGiven && isSupabaseConfigured) {
-    setupMessage.textContent = 'Nach der Wallet-Bestätigung werden die Verbindungsdaten im privaten Dashboard gespeichert.'
+    setupMessage.textContent = 'Scanne den Code mit Trust Wallets Scanner und bestätige „Verbinden“. Danach werden mit deiner Zustimmung die Verbindungsdaten gespeichert.'
   } else if (consentGiven) {
-    setupMessage.textContent = 'WalletConnect funktioniert; Supabase ist nicht eingerichtet, daher werden keine Verbindungsdaten gespeichert.'
+    setupMessage.textContent = 'Scanne den Code mit Trust Wallets Scanner und bestätige „Verbinden“. Supabase ist nicht eingerichtet, daher werden keine Verbindungsdaten gespeichert.'
   } else {
-    setupMessage.textContent = 'Scanne den QR-Code und bestätige in deiner Wallet. Ohne Häkchen werden keine Verbindungsdaten gespeichert.'
+    setupMessage.textContent = 'Öffne Trust Wallet auf dem Handy, tippe auf „Scannen“ und erfasse den QR-Code. Bestätige danach „Verbinden“ in Trust Wallet. Ohne Häkchen werden keine Verbindungsdaten gespeichert.'
   }
 }
 
