@@ -408,6 +408,11 @@ async function lookup(network, address) {
         getJSON(API.bitcoin + "/address/" + encodeURIComponent(address) + "/txs")
       ]);
       renderBitcoin(address, stats, txs);
+      const sats = sumStats(stats, "funded_txo_sum") - sumStats(stats, "spent_txo_sum");
+      updateCard({ network, address }, {
+        balance: formatUnits(sats, 8) + " BTC",
+        count: sumStats(stats, "tx_count")
+      });
     } else {
       const [details, txs, tokenResult] = await Promise.all([
         getJSON(API.ethereum + "/addresses/" + encodeURIComponent(address)),
@@ -416,6 +421,13 @@ async function lookup(network, address) {
       ]);
       tokenError = tokenResult.error;
       renderEthereum(address, details, txs, tokenResult.tokens, tokenError);
+      const usdt = findEthereumUsdt(tokenResult.tokens);
+      updateCard({ network, address }, {
+        balance: formatUnits(details.coin_balance || "0", 18, 6) + " ETH",
+        count: details.transaction_count ?? 0,
+        usdt: formatUnits(usdt?.value || "0", 6, 6),
+        tokenError
+      });
     }
 
     results.hidden = false;
