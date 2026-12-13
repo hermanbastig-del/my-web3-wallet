@@ -4,14 +4,14 @@ ChainScope ist eine echte read-only Web-Anwendung. Sie zeigt öffentliche Live-D
 
 ## Funktionen
 
-- Bitcoin Mainnet: Kontostand, Transaktionszahl und offene Aktivität über mempool.space.
-- Ethereum Mainnet: ETH-Guthaben, Transaktionszahl und ERC-20-Token-Bestände über Blockscout.
+- Bitcoin Mainnet: BTC-Kontostand, Transaktionszahl und offene Aktivität über mempool.space.
+- Ethereum Mainnet: ETH-Guthaben, Transaktionszahl, allgemeine ERC-20-Bestände sowie das offizielle USDT-ERC-20 über Blockscout. USDT wird anhand des von Tether veröffentlichten Ethereum-Vertrags `0xdAC17F958D2ee523a2206206994597C13D831ec7` erkannt, nicht anhand eines beliebigen Token-Symbols.
 - Watchlist mit manuellem Aktualisieren; gespeicherte Adressen lassen sich entfernen.
 - Detailansicht mit letzten Transaktionen und Link zum jeweiligen Explorer.
 - Telegram-Mini-App-Erkennung, Telegram `ready()`/`expand()` und Watchlist-Speicherung in `CloudStorage`, sofern die Telegram-App und Bot-Version dies unterstützen.
 - Außerhalb von Telegram bleibt die Watchlist im `localStorage` dieses Browsers.
 
-Die Eingabe fragt niemals nach Seed-Phrase oder privatem Schlüssel. Es gibt keine Wallet-Verbindung, Verwahrung, Signierung oder Transaktionsfunktion. Die Watchlist speichert ausschließlich Chain-Namen und öffentliche Adressen.
+Die Eingabe fragt niemals nach Seed-Phrase oder privatem Schlüssel. Es gibt keine Wallet-Verbindung, Verwahrung, Signierung oder Transaktionsfunktion. Die Watchlist speichert ausschließlich Chain-Namen und öffentliche Adressen. Unterstützt werden derzeit Bitcoin Mainnet und Ethereum Mainnet; USDT auf TRON oder anderen Netzwerken wird nicht ausgewiesen.
 
 ## Lokal starten
 
@@ -38,6 +38,7 @@ Telegram erzeugt beim Anlegen einen Bot-Token. Dieser bleibt geheim und wird fü
 
 - [mempool.space REST API](https://mempool.space/docs/api/rest)
 - [Blockscout API](https://docs.blockscout.com/)
+- [Tether: offizielle unterstützte Protokolle und Vertragsadressen](https://tether.to/en/supported-protocols/)
 - [Telegram Mini Apps: Web-App-Initialisierung, Menübutton und CloudStorage](https://core.telegram.org/bots/webapps)
 - [Telegram BotFather und Bot-Erstellung](https://core.telegram.org/bots/features)
 
