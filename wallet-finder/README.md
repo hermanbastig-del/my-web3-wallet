@@ -23,6 +23,10 @@ npm start
 
 Öffne danach <http://localhost:4173>. Für Telegram muss die Web-App unter einer öffentlich erreichbaren HTTPS-Adresse liegen.
 
+## Tests
+
+`npm test` führt einen automatisierten Oberflächentest mit simulierten Explorer-Antworten aus. Dabei werden keine echten Wallet-Adressen an Blockchain-Explorer gesendet.
+
 ## Telegram-Mini-App verbinden
 
 Für die Verbindung ist ein Telegram-Bot erforderlich. Dieser Workspace hat noch keinen Bot; daher ist die Oberfläche Telegram-kompatibel, aber der Bot muss noch vom Inhaber angelegt und verknüpft werden.
