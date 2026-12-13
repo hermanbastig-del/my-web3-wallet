@@ -57,10 +57,14 @@ const withTimeout = (promise, ms, message) => new Promise((resolve, reject) => {
 
 const updateConnectAvailability = () => {
   const consentGiven = consentCheckbox.checked
-  connectBtn.disabled = isBusy || isConnected || !isSupabaseConfigured || !consentGiven
-  if (!isSupabaseConfigured) setupMessage.textContent = 'Das Wallet-Dashboard ist noch nicht mit Supabase konfiguriert.'
-  else if (!consentGiven) setupMessage.textContent = 'Stimme der Speicherung zu, um die Wallet-Verbindung zu starten.'
-  else setupMessage.textContent = 'Erst nach deiner Bestätigung in der Wallet wird der Eintrag im Dashboard gespeichert.'
+  connectBtn.disabled = isBusy || isConnected
+  if (consentGiven && isSupabaseConfigured) {
+    setupMessage.textContent = 'Nach der Wallet-Bestätigung werden die Verbindungsdaten im privaten Dashboard gespeichert.'
+  } else if (consentGiven) {
+    setupMessage.textContent = 'WalletConnect funktioniert; Supabase ist nicht eingerichtet, daher werden keine Verbindungsdaten gespeichert.'
+  } else {
+    setupMessage.textContent = 'Scanne den QR-Code und bestätige in deiner Wallet. Ohne Häkchen werden keine Verbindungsdaten gespeichert.'
+  }
 }
 
 const getClient = () => {
@@ -113,14 +117,14 @@ const getTrustWalletProvider = () => {
 
 let clientWarmupPromise
 const prepareWalletConnect = () => {
-  if (!consentCheckbox.checked || getTrustWalletProvider() || client || clientWarmupPromise) return
+  if (getTrustWalletProvider() || client || clientWarmupPromise) return
   setupMessage.textContent = 'WalletConnect wird im Hintergrund vorbereitet …'
   clientWarmupPromise = getClient()
     .then(() => {
-      if (consentCheckbox.checked) setupMessage.textContent = 'Bereit. Nach dem Klick erscheint der QR-Code.'
+      setupMessage.textContent = 'Bereit. Klicke auf „Wallet verbinden“, um den QR-Code zu öffnen.'
     })
     .catch(() => {
-      if (consentCheckbox.checked) setupMessage.textContent = 'WalletConnect konnte nicht vorbereitet werden. Prüfe Netzwerk und Projektfreigabe.'
+      setupMessage.textContent = 'WalletConnect konnte nicht vorbereitet werden. Prüfe Netzwerk und Projektfreigabe.'
     })
     .finally(() => { clientWarmupPromise = undefined })
 }
@@ -297,6 +301,14 @@ const removeInjectedListeners = () => {
 }
 
 const recordConnection = async ({ address, chainId, method }) => {
+  if (!consentCheckbox.checked) {
+    syncStatus.textContent = 'Wallet verbunden. Ohne deine Zustimmung wurden keine Verbindungsdaten gespeichert.'
+    return
+  }
+  if (!dashboard) {
+    syncStatus.textContent = 'Wallet verbunden. Supabase ist nicht eingerichtet; es wurden keine Verbindungsdaten gespeichert.'
+    return
+  }
   syncStatus.textContent = 'Dashboard-Eintrag wird gespeichert …'
   try {
     const { error } = await dashboard.from('wallet_connections').insert({
@@ -404,7 +416,7 @@ consentCheckbox.addEventListener('change', () => {
   if (consentCheckbox.checked) prepareWalletConnect()
 })
 connectBtn.addEventListener('click', async () => {
-  if (isConnected || isBusy || !dashboard || !consentCheckbox.checked) return
+  if (isConnected || isBusy) return
   isBusy = true
   updateConnectAvailability()
   showError('')
