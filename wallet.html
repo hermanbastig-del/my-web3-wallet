@@ -4,101 +4,139 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b1220">
-  <meta name="description" content="Wallet-Dashboard für ETH-Guthaben und manuell bestätigte ETH-Transfers.">
-  <title>Walletblick | ETH-Dashboard</title>
+  <meta name="description" content="Walletblick zeigt dein Ethereum-Portfolio nach deiner Wallet-Freigabe.">
+  <title>Walletblick | Wallet-Dashboard</title>
   <link rel="preconnect" href="https://esm.sh" crossorigin>
   <link rel="preconnect" href="https://relay.walletconnect.com" crossorigin>
   <link rel="modulepreload" href="https://esm.sh/@walletconnect/sign-client@2.26.0" crossorigin>
   <link rel="modulepreload" href="https://esm.sh/qrcode@1.5.4" crossorigin>
-  <link rel="stylesheet" href="./style.css?v=bb510f27">
+  <link rel="stylesheet" href="./style.css?v=d07efda1">
 </head>
 <body>
   <main class="shell">
     <header class="topbar">
-      <a class="brand" href="./wallet.html" aria-label="Walletblick Startseite">
-        <span class="brand-mark" aria-hidden="true">W</span>
-        <span>Walletblick</span>
+      <a class="brand" href="./wallet.html" aria-label="Walletblick Dashboard">
+        <span class="brand-mark" aria-hidden="true">W</span><span>Walletblick</span>
       </a>
-      <span class="read-only"><span class="dot"></span> Nur nach Wallet-Freigabe</span>
+      <span class="read-only"><span class="dot"></span> Nur mit deiner Wallet-Freigabe</span>
     </header>
-    <section class="card" aria-labelledby="page-title">
-      <div class="eyebrow">WALLETBLICK · ETHEREUM</div>
-      <h1 id="page-title">Wallet-Dashboard</h1>
-      <p class="lead">Prüfe dein ETH-Guthaben und sende bei Bedarf ETH. Jeder Transfer muss einzeln in deiner Wallet geprüft und bestätigt werden.</p>
-      <ol class="steps" aria-label="Ablauf">
-        <li><span>1</span><span>Wallet wählen</span></li>
-        <li><span>2</span><span>In der Wallet bestätigen</span></li>
-        <li><span>3</span><span>Verbindung steht</span></li>
-      </ol>
-      <div class="consent-box">
-        <p><strong>Optional:</strong> Wenn du zustimmst, werden deine <strong>öffentliche Wallet-Adresse</strong>, das Netzwerk, die Verbindungsart und der Zeitpunkt im privaten Admin-Dashboard gespeichert. Ohne Häkchen werden keine Verbindungsdaten gespeichert. Der ETH-Guthabenbetrag wird dort nicht gespeichert.</p>
-        <label class="consent-label" for="dashboard-consent">
-          <input id="dashboard-consent" type="checkbox">
-          <span>Ich stimme zu, diese Verbindungsdaten im Admin-Dashboard zu speichern.</span>
-        </label>
-      </div>
-      <p class="transfer-note">Die Verbindung erlaubt Konto- und Guthabenanzeige sowie ETH-Transferanfragen. Das Häkchen oben gilt nur für die Speicherung der Verbindungsdaten. Jeder Transfer braucht zusätzlich deine Bestätigung in Trust Wallet.</p>
-      <button id="connect" class="primary" type="button">
-        <span class="wallet-symbol" aria-hidden="true">◈</span>
-        <span id="connect-label">Wallet verbinden</span>
-        <span class="button-arrow" aria-hidden="true">→</span>
-      </button>
-      <p id="setup-message" class="setup-message" role="status">Klicke auf „Wallet verbinden“, scanne den QR-Code und bestätige in der Wallet. Danach erscheint die Verbindung hier automatisch.</p>
-      <section id="qr-area" class="qr-panel" hidden aria-live="polite">
-        <div class="panel-heading"><span class="loader" aria-hidden="true"></span><span>Mit WalletConnect verbinden</span></div>
-        <img id="qr" alt="WalletConnect-Verbindungs-QR-Code">
-        <p id="status" class="status" role="status">Nach dem Scan bestätige die Verbindungsanfrage in deiner Wallet. Danach erscheint das Dashboard hier automatisch.</p>
-        <a id="open-wallet" class="secondary" hidden rel="noopener noreferrer">In Trust Wallet öffnen</a>
-        <button id="copy" class="copy-link" type="button" disabled>Verbindungslink kopieren</button>
+
+    <section class="card">
+      <section id="connect-panel" class="connect-panel" aria-labelledby="connect-title">
+        <div class="eyebrow">WALLETBLICK · DEIN PORTFOLIO</div>
+        <h1 id="connect-title">Deine Wallet im Überblick.</h1>
+        <p class="lead">Verbinde deine eigene Wallet, um deinen ETH-Bestand zu lesen, eine Empfangsadresse zu teilen oder eine Überweisung in deiner Wallet vorzubereiten.</p>
+        <ol class="steps" aria-label="Verbindungsablauf">
+          <li><span>1</span><span>Wallet verbinden</span></li>
+          <li><span>2</span><span>Freigabe prüfen</span></li>
+          <li><span>3</span><span>Portfolio ansehen</span></li>
+        </ol>
+        <div class="consent-box">
+          <p><strong>Optionale Speicherung:</strong> Mit dem Häkchen werden deine öffentliche Adresse, Netzwerk, Verbindungsart und Zeitpunkt im privaten Admin-Dashboard gespeichert. Ohne Häkchen werden keine Verbindungsdaten gespeichert. Dein Guthaben wird nicht dort gespeichert.</p>
+          <label class="consent-label" for="dashboard-consent">
+            <input id="dashboard-consent" type="checkbox">
+            <span>Ich stimme zu, diese Verbindungsdaten im Admin-Dashboard zu speichern.</span>
+          </label>
+        </div>
+        <p class="transfer-note">Eine Verbindung gibt dieser Seite keine Kontrolle über deine Wallet. Für jede Überweisung zeigt deine Wallet Empfänger, Betrag und Gebühren und verlangt eine eigene Bestätigung.</p>
+        <button id="connect" class="primary" type="button">
+          <span class="wallet-symbol" aria-hidden="true">◈</span>
+          <span id="connect-label">Wallet verbinden</span>
+          <span class="button-arrow" aria-hidden="true">→</span>
+        </button>
+        <p id="setup-message" class="setup-message" role="status">Scanne den QR-Code und bestätige die Verbindungsanfrage in deiner Wallet.</p>
+        <section id="qr-area" class="qr-panel" hidden aria-live="polite">
+          <div class="panel-heading"><span class="loader" aria-hidden="true"></span><span>Mit WalletConnect verbinden</span></div>
+          <img id="qr" alt="WalletConnect-Verbindungs-QR-Code">
+          <p id="status" class="status" role="status">Nach dem Scan musst du die Verbindung in deiner Wallet bestätigen.</p>
+          <a id="open-wallet" class="secondary" hidden rel="noopener noreferrer">In Trust Wallet öffnen</a>
+          <button id="copy" class="copy-link" type="button" disabled>Verbindungslink kopieren</button>
+        </section>
       </section>
+
       <section id="connected" class="connected" hidden aria-live="polite">
-        <div class="success-icon" aria-hidden="true">✓</div>
-        <div><h2>Wallet verbunden</h2><p id="connected-status" class="connected-status"></p></div>
-        <div class="address-label">ÖFFENTLICHE ADRESSE</div>
-        <p id="account" class="account"></p>
-        <section class="balance-card" aria-label="Wallet-Guthaben">
+        <header class="wallet-header">
+          <div>
+            <div class="eyebrow">WALLETBLICK · PORTFOLIO</div>
+            <h1>Dein Dashboard</h1>
+            <p id="connected-status" class="connected-status"></p>
+          </div>
+          <button id="disconnect" class="disconnect" type="button">Trennen</button>
+        </header>
+
+        <div class="account-chip">
+          <div><div class="address-label">VERBUNDENES WALLET-KONTO</div><p id="account" class="account"></p></div>
+          <span class="read-only"><span class="dot"></span> Lesender Zugriff</span>
+        </div>
+
+        <section class="balance-card" aria-label="ETH-Portfolio">
           <div class="balance-card-top">
-            <div>
-              <div class="balance-label">DEIN WALLET-DASHBOARD</div>
-              <h3>ETH-Guthaben</h3>
-            </div>
+            <div><div class="balance-label">PORTFOLIO-BESTAND</div><h3>Ethereum</h3></div>
             <span id="balance-network" class="balance-network">Ethereum Mainnet</span>
           </div>
           <p id="balance-amount" class="balance-amount">Wird geladen …</p>
-          <p id="balance-status" class="balance-status" role="status" aria-live="polite">Das Guthaben wird nur lesend abgefragt.</p>
-          <button id="balance-refresh" class="balance-refresh" type="button">↻ Kontostand aktualisieren</button>
-          <small>Zeigt natives ETH auf Ethereum Mainnet. Tokenbestände und andere Netzwerke sind nicht enthalten.</small>
+          <p id="balance-status" class="balance-status" role="status" aria-live="polite">Der Bestand wird direkt aus deiner Wallet abgefragt.</p>
+          <button id="balance-refresh" class="balance-refresh" type="button">↻ Bestand aktualisieren</button>
+          <small>Walletblick zeigt natives ETH auf Ethereum Mainnet. Andere Netzwerke und Tokenbestände sind hier nicht enthalten.</small>
         </section>
-        <section class="send-card" aria-labelledby="send-heading">
-          <div class="send-card-top">
-            <div>
-              <div class="balance-label">ETHEREUM MAINNET</div>
-              <h3 id="send-heading">ETH senden</h3>
-            </div>
-            <span class="send-badge">Wallet bestätigt</span>
+
+        <div class="quick-actions" aria-label="Wallet-Aktionen">
+          <button id="receive-quick-action" class="quick-action" type="button"><span class="quick-action-icon" aria-hidden="true">↓</span>Empfangen</button>
+          <button id="send-quick-action" class="quick-action" type="button"><span class="quick-action-icon" aria-hidden="true">↑</span>Senden</button>
+        </div>
+
+        <section class="asset-card" aria-labelledby="assets-heading">
+          <div class="section-heading"><h2 id="assets-heading">Vermögenswerte</h2><span>Ethereum Mainnet</span></div>
+          <div class="asset-row">
+            <span class="asset-icon" aria-hidden="true">Ξ</span>
+            <span class="asset-info"><strong>Ethereum</strong><small>ETH · Natives Guthaben</small></span>
+            <span id="asset-amount" class="asset-amount">Wird geladen …</span>
           </div>
-          <p class="send-description">Trage Empfänger und Betrag ein. Beim Klick wird eine Anfrage an Trust Wallet gesendet; sie wird erst nach deiner Prüfung und Bestätigung dort ausgeführt.</p>
+        </section>
+
+        <section class="activity-card" aria-labelledby="activity-heading">
+          <div class="section-heading"><h2 id="activity-heading">Aktivität</h2><span>Öffentlicher Explorer</span></div>
+          <p>Öffne die Adresse im Ethereum-Explorer, um bestätigte Transaktionen direkt auf der Blockchain anzusehen.</p>
+          <a id="activity-link" class="activity-link" href="https://etherscan.io" target="_blank" rel="noopener noreferrer">Adresse in Etherscan ansehen ↗</a>
+        </section>
+
+        <section id="receive-card" class="receive-card" hidden aria-labelledby="receive-heading">
+          <h2 id="receive-heading">ETH empfangen</h2>
+          <p>Scanne den QR-Code oder kopiere deine öffentliche Adresse. Prüfe beim Senden das Netzwerk Ethereum Mainnet.</p>
+          <img id="receive-qr" alt="QR-Code deiner öffentlichen Ethereum-Adresse">
+          <code id="receive-address">—</code>
+          <div class="panel-actions"><button id="copy-address" class="quick-action" type="button">Adresse kopieren</button></div>
+          <p id="receive-status" role="status" aria-live="polite">Deine Empfangsadresse erscheint nach der Verbindung.</p>
+          <small>Teile niemals Recovery Phrase oder privaten Schlüssel. Sende nur Assets über das passende Netzwerk.</small>
+        </section>
+
+        <section id="send-card" class="send-card" hidden aria-labelledby="send-heading">
+          <div class="send-card-top">
+            <div><div class="balance-label">ETHEREUM MAINNET</div><h3 id="send-heading">ETH senden</h3></div>
+            <span class="send-badge">Wallet-Bestätigung erforderlich</span>
+          </div>
+          <p class="send-description">Trage Empfänger und Betrag ein. Deine Wallet zeigt die Anfrage zur Prüfung an und führt sie nur aus, wenn du dort bestätigst.</p>
           <label for="send-to">Empfängeradresse</label>
           <input id="send-to" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="42" placeholder="0x…" aria-describedby="send-status">
           <label for="send-amount">Betrag in ETH</label>
           <input id="send-amount" type="text" inputmode="decimal" autocomplete="off" placeholder="0,05" aria-describedby="send-status">
           <button id="send-transaction" class="send-button" type="button" disabled>In Trust Wallet prüfen</button>
-<p class="transaction-warning">Eine bestätigte Ethereum-Transaktion ist öffentlich sichtbar und normalerweise nicht rückgängig zu machen. Prüfe Empfänger, Betrag und Gebühren direkt in Trust Wallet.</p>
+          <p class="transaction-warning">Eine bestätigte Ethereum-Transaktion ist öffentlich und in der Regel nicht umkehrbar. Prüfe Empfänger, Betrag und Gebühren direkt in deiner Wallet.</p>
           <p id="send-status" class="send-status" role="status" aria-live="polite">Verbinde deine Wallet, um einen Transfer vorzubereiten.</p>
           <a id="send-tx-link" class="send-tx-link" hidden target="_blank" rel="noopener noreferrer">Transaktion im Explorer ansehen ↗</a>
-          <small>Trust Wallet zeigt Netzwerk und Gebühren vor dem Absenden. Diese Seite speichert keine Empfänger-, Betrags- oder Hash-Daten. Eine bestätigte Transaktion ist öffentlich auf Ethereum sichtbar.</small>
+          <small>Diese Seite speichert keine Empfänger-, Betrags- oder Transaktionsdaten.</small>
         </section>
+
         <p id="dashboard-sync-status" class="sync-status" aria-live="polite"></p>
-        <button id="disconnect" class="disconnect" type="button">Verbindung auf dieser Seite beenden</button>
+        <aside class="security">
+          <span class="shield" aria-hidden="true">✓</span>
+          <p><strong>Deine Schlüssel bleiben bei dir.</strong> Gib niemals Recovery Phrase oder privaten Schlüssel ein. Jede Transaktion muss separat in deiner Wallet geprüft und bestätigt werden.</p>
+        </aside>
       </section>
       <div id="error" class="error" role="alert" hidden></div>
-      <aside class="security">
-        <span class="shield" aria-hidden="true">✓</span>
-        <p><strong>Deine Schlüssel bleiben bei dir.</strong> Gib niemals Recovery Phrase oder privaten Schlüssel ein. ETH wird nur gesendet, wenn du Empfänger, Betrag und Gebühren in Trust Wallet prüfst und dort bestätigst.</p>
-      </aside>
       <footer><span>Walletblick</span><span>ETH · Ethereum Mainnet</span><a href="./dashboard.html">Admin-Dashboard</a></footer>
     </section>
   </main>
-  <script type="module" src="./src.js?v=7132b36c"></script>
+  <script type="module" src="./src.js?v=eed27fd7"></script>
 </body>
 </html>
