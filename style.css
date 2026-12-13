@@ -88,3 +88,56 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #9af4
 .send-card small{display:block;margin-top:12px;color:#8493a3;font-size:9px;line-height:1.55}
 
 .transaction-warning{margin:12px 0 0;padding:11px 12px;border:1px solid #6b4442;border-radius:10px;color:#edc4bb;background:#30201f;font-size:10px;line-height:1.55}
+
+/* Walletblick portfolio layout */
+.shell{width:min(100% - 32px,920px)}
+.card{padding:28px;border-color:#26364a;background:linear-gradient(165deg,#111c2cfa,#0e1725fa)}
+.connect-panel{max-width:620px;margin:0 auto}
+.connect-panel .consent-box{margin-top:22px}
+.connected{display:block;margin-top:12px;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+.wallet-header{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin:8px 0 18px}
+.wallet-header h1{margin:4px 0 5px}
+.wallet-header .connected-status{margin:0;color:#9eb0c8}
+.account-chip{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0 18px;padding:12px 14px;border:1px solid #29384d;border-radius:12px;background:#0d1624}
+.account-chip .address-label{margin:0;color:#8da0b8;font-size:9px}
+.account-chip .account{margin:0;color:#dfe8f5;text-align:right;font-size:11px}
+.disconnect{width:auto;min-height:36px;margin:0;padding:8px 11px;border-color:#35445a;color:#c6d1e0;background:#182335;font-size:10px}
+.balance-card{margin:0;padding:23px;border:1px solid #34415f;border-radius:18px;background:radial-gradient(ellipse at 92% 10%,#352b5d 0,transparent 45%),linear-gradient(135deg,#18243a,#111b2b)}
+.balance-card h3{margin:6px 0 0;color:#e8eaff;font-size:14px}
+.balance-label{color:#aaa2ff}
+.balance-network{border-color:#46406e;color:#d6d1ff;background:#24213b}
+.balance-amount{margin:16px 0 5px;color:#faf9ff;font-size:clamp(34px,7vw,48px)}
+.balance-status{color:#b6bfd3}
+.balance-refresh{border-color:#4b4a75;color:#e2dfff;background:#25223e}
+.balance-card small{color:#a1acc0}
+.quick-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.quick-action{display:flex;align-items:center;justify-content:center;gap:10px;min-height:58px;border:1px solid #39465f;border-radius:14px;color:#f2f1ff;background:linear-gradient(145deg,#1d2940,#151f31);font-weight:700;cursor:pointer}
+.quick-action:hover{border-color:#766fc0;background:#232747}
+.quick-action-icon{display:grid;place-items:center;width:30px;height:30px;border-radius:10px;color:#ddd9ff;background:#302d50;font-size:16px}
+.asset-card,.activity-card,.receive-card{margin-top:14px;padding:18px;border:1px solid #29374d;border-radius:16px;background:linear-gradient(155deg,#151f2f,#111a28)}
+.section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.section-heading h2,.receive-card h2{margin:0;color:#edf1fb;font-family:Manrope,sans-serif;font-size:15px}
+.section-heading span{color:#95a3ba;font-size:10px}
+.asset-row{display:flex;align-items:center;gap:12px;padding:11px 0 2px;border-top:1px solid #283449}
+.asset-icon{display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;border-radius:50%;color:#e4e6ff;background:linear-gradient(145deg,#6e70b9,#363d75);font-size:20px;font-weight:700}
+.asset-info{display:grid;gap:4px;flex:1}
+.asset-info strong{color:#edf1fa;font-size:12px}
+.asset-info small{color:#91a0b7;font-size:10px}
+.asset-amount{color:#e6e9f4;font-size:12px;font-weight:700;text-align:right}
+.activity-card p{margin:0;color:#9daac0;font-size:11px;line-height:1.55}
+.activity-link{display:inline-block;margin-top:11px;color:#c6c0ff;font-size:11px;font-weight:700;text-decoration:none}
+.activity-link:hover{text-decoration:underline}
+.receive-card{text-align:center}
+.receive-card p{margin:8px 0 14px;color:#aab7ca;font-size:11px;line-height:1.55}
+#receive-qr{display:block;width:min(220px,100%);margin:0 auto 13px;padding:10px;border-radius:12px;background:#fff}
+#receive-address{display:block;overflow-wrap:anywhere;padding:10px;border:1px solid #34415a;border-radius:10px;color:#e5e9f2;background:#0b1421;font:11px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace}
+.panel-actions{display:flex;gap:8px;margin-top:12px}
+.panel-actions button{flex:1}
+.receive-card small{display:block;margin-top:11px;color:#e1c99b;font-size:10px;line-height:1.5}
+.send-card{margin-top:14px}
+.send-card h3{color:#f0f3fb}
+.send-button{border-color:#7068b2;color:#151327;background:linear-gradient(115deg,#c7c0ff,#9087ed)}
+.transaction-warning{margin-top:12px}
+#dashboard-sync-status{margin:12px 2px 0;color:#9fb0c6;font-size:10px;line-height:1.5}
+.security{margin-top:18px}
+@media(max-width:620px){.shell{width:min(100% - 22px,500px);padding-top:16px}.card{padding:20px 16px}.wallet-header{align-items:flex-start}.wallet-header h1{font-size:25px}.account-chip{align-items:flex-start;flex-direction:column}.account-chip .account{text-align:left}.balance-card{padding:19px}.quick-actions{gap:9px}.quick-action{min-height:54px}.panel-actions{flex-direction:column}}
