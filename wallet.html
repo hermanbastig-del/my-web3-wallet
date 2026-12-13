@@ -5,12 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b1220">
   <meta name="description" content="Walletblick zeigt dein Ethereum-Portfolio nach deiner Wallet-Freigabe.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Walletblick">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/walletblick.svg" type="image/svg+xml">
   <title>Walletblick | Wallet-Dashboard</title>
   <link rel="preconnect" href="https://esm.sh" crossorigin>
   <link rel="preconnect" href="https://relay.walletconnect.com" crossorigin>
   <link rel="modulepreload" href="https://esm.sh/@walletconnect/sign-client@2.26.0" crossorigin>
   <link rel="modulepreload" href="https://esm.sh/qrcode@1.5.4" crossorigin>
-  <link rel="stylesheet" href="./style.css?v=d07efda1">
+  <link rel="stylesheet" href="./style.css?v=95e57ac2>
 </head>
 <body>
   <main class="shell">
@@ -22,6 +28,13 @@
     </header>
 
     <section class="card">
+      <div class="app-install-row">
+        <div class="app-install-copy">
+          <strong>Walletblick als App</strong>
+          <p id="install-status" class="install-status" role="status" aria-live="polite">Zum Home-Bildschirm hinzufügen und direkt öffnen.</p>
+        </div>
+        <button id="install-app" class="install-app" type="button">App installieren</button>
+      </div>
       <section id="connect-panel" class="connect-panel" aria-labelledby="connect-title">
         <div class="eyebrow">WALLETBLICK · DEIN PORTFOLIO</div>
         <h1 id="connect-title">Deine Wallet im Überblick.</h1>
@@ -134,9 +147,9 @@
         </aside>
       </section>
       <div id="error" class="error" role="alert" hidden></div>
-      <footer><span>Walletblick</span><span>ETH · Ethereum Mainnet</span><a href="./dashboard.html">Admin-Dashboard</a></footer>
+      <footer><span>Walletblick</span><span>ETH · Ethereum Mainnet</span><a href="./app-link.html">App-Link per QR</a><a href="./dashboard.html">Admin-Dashboard</a></footer>
     </section>
   </main>
-  <script type="module" src="./src.js?v=31dda644"></script>
+  <script type="module" src="./src.js?v=933df749"></script>
 </body>
 </html>
