@@ -37,6 +37,8 @@ const sendStatus = document.querySelector('#send-status')
 const sendTxLink = document.querySelector('#send-tx-link')
 const sendCard = document.querySelector('#send-card')
 const sendQuickAction = document.querySelector('#send-quick-action')
+const installButton = document.querySelector('#install-app')
+const installStatus = document.querySelector('#install-status')
 const receiveQuickAction = document.querySelector('#receive-quick-action')
 
 const dashboard = isSupabaseConfigured ? createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY) : null
@@ -52,6 +54,7 @@ let isSending = false
 let currentAddress = ''
 let currentChainId = ''
 let activeConnectionMethod = ''
+let deferredInstallPrompt
 
 const projectId = 'b13c3dfe7d4f19835eb8828204ca2758'
 const approvalTimeoutMs = 270000
@@ -544,6 +547,58 @@ disconnectBtn.addEventListener('click', async () => {
     connectLabel.textContent = 'Wallet verbinden'
   } catch (error) { showError(error?.message || 'Trennen fehlgeschlagen.') }
 })
+
+const isStandaloneApp = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true
+
+window.addEventListener('beforeinstallprompt', event => {
+  event.preventDefault()
+  deferredInstallPrompt = event
+  installButton.textContent = 'Jetzt installieren'
+})
+
+window.addEventListener('appinstalled', () => {
+  deferredInstallPrompt = undefined
+  installButton.hidden = true
+  installStatus.textContent = 'Walletblick ist installiert.'
+})
+
+installButton.addEventListener('click', async () => {
+  if (isStandaloneApp()) {
+    installStatus.textContent = 'Walletblick läuft bereits als App.'
+    installButton.hidden = true
+    return
+  }
+  if (deferredInstallPrompt) {
+    try {
+      deferredInstallPrompt.prompt()
+      const choice = await deferredInstallPrompt.userChoice
+      installStatus.textContent = choice.outcome === 'accepted'
+        ? 'Walletblick wird installiert.'
+        : 'Installation abgebrochen. Du kannst sie später erneut starten.'
+      deferredInstallPrompt = undefined
+    } catch {
+      installStatus.textContent = 'Öffne das Browsermenü und wähle „App installieren“.'
+    }
+    return
+  }
+  const isAppleMobile = /iphone|ipad|ipod/i.test(navigator.userAgent)
+  installStatus.textContent = isAppleMobile
+    ? 'Tippe in Safari auf „Teilen“ und wähle „Zum Home-Bildschirm“.'
+    : 'Öffne das Browsermenü und wähle „App installieren“ oder „Zum Startbildschirm hinzufügen“.'
+})
+
+if (isStandaloneApp()) {
+  installButton.hidden = true
+  installStatus.textContent = 'Walletblick läuft als App.'
+}
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./service-worker.js', { scope: './' }).catch(() => {
+      installStatus.textContent = 'Die App bleibt online nutzbar; Offline-Hinweise konnten nicht aktiviert werden.'
+    })
+  }, { once: true })
+}
 
 updateConnectAvailability()
 if (consentCheckbox.checked) prepareWalletConnect()
