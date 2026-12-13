@@ -1,0 +1,22 @@
+{
+  "id": "./wallet.html",
+  "name": "Walletblick – Ethereum Wallet-Dashboard",
+  "short_name": "Walletblick",
+  "description": "Dein Wallet-Dashboard für Ethereum und WalletConnect.",
+  "start_url": "./wallet.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#0b1220",
+  "theme_color": "#0b1220",
+  "categories": ["finance", "utilities"],
+  "icons": [
+    {
+      "src": "./icons/walletblick.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
