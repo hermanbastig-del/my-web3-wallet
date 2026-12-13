@@ -181,31 +181,34 @@ const loadBalance = async () => {
   balanceNetwork.textContent = chainName(currentChainId)
   balanceStatus.textContent = 'Nur lesende Abfrage über deine verbundene Wallet …'
   try {
-    const response = await withTimeout(
-      fetch('https://ethereum-rpc.publicnode.com', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          jsonrpc: '2.0',
-          id: 1,
-          method: 'eth_getBalance',
-          params: [currentAddress, 'latest']
-        })
-      }),
-      20000,
-      'Der öffentliche Ethereum-Dienst antwortet gerade nicht.'
-    )
-    if (!response.ok) throw new Error('Ethereum-Abfrage fehlgeschlagen.')
-    const result = await response.json()
-    if (result.error || typeof result.result !== 'string') throw new Error('Ethereum hat keinen Kontostand geliefert.')
-    const formattedBalance = formatEthBalance(result.result)
+    let value
+    if (activeConnectionMethod === 'injected' && injectedProvider) {
+      value = await withTimeout(
+        injectedProvider.request({ method: 'eth_getBalance', params: [currentAddress, 'latest'] }),
+        20000,
+        'Die Wallet-Antwort dauert zu lange.'
+      )
+    } else if (client && session?.topic) {
+      value = await withTimeout(
+        client.request({
+          topic: session.topic,
+          chainId: currentChainId,
+          request: { method: 'eth_getBalance', params: [currentAddress, 'latest'] }
+        }),
+        20000,
+        'Die Wallet-Antwort dauert zu lange.'
+      )
+    } else {
+      throw new Error('Keine aktive Wallet-Verbindung.')
+    }
+    const formattedBalance = formatEthBalance(value)
     balanceAmount.textContent = formattedBalance
     assetAmount.textContent = formattedBalance
     balanceStatus.textContent = `${chainName(currentChainId)} · Gerade aktualisiert · Nur lesend, ohne Signatur.`
   } catch {
     balanceAmount.textContent = 'Nicht verfügbar'
     assetAmount.textContent = 'Nicht verfügbar'
-    balanceStatus.textContent = 'Der öffentliche Ethereum-Dienst ist gerade nicht erreichbar. Prüfe die Verbindung und aktualisiere erneut.'
+    balanceStatus.textContent = 'Die Wallet hat die Guthabenabfrage nicht beantwortet. Prüfe die Wallet-Verbindung und aktualisiere erneut.'
   } finally {
     balanceRefresh.disabled = false
   }
