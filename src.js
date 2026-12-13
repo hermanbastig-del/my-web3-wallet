@@ -13,6 +13,7 @@ const statusEl = document.querySelector('#status')
 const copyBtn = document.querySelector('#copy')
 const openWalletLink = document.querySelector('#open-wallet')
 const connectedArea = document.querySelector('#connected')
+const connectPanel = document.querySelector('#connect-panel')
 const connectedStatus = document.querySelector('#connected-status')
 const syncStatus = document.querySelector('#dashboard-sync-status')
 const accountEl = document.querySelector('#account')
@@ -22,11 +23,21 @@ const balanceAmount = document.querySelector('#balance-amount')
 const balanceStatus = document.querySelector('#balance-status')
 const balanceNetwork = document.querySelector('#balance-network')
 const balanceRefresh = document.querySelector('#balance-refresh')
+const assetAmount = document.querySelector('#asset-amount')
+const receiveCard = document.querySelector('#receive-card')
+const receiveQr = document.querySelector('#receive-qr')
+const receiveAddress = document.querySelector('#receive-address')
+const receiveStatus = document.querySelector('#receive-status')
+const copyAddressButton = document.querySelector('#copy-address')
+const activityLink = document.querySelector('#activity-link')
 const sendToInput = document.querySelector('#send-to')
 const sendAmountInput = document.querySelector('#send-amount')
 const sendButton = document.querySelector('#send-transaction')
 const sendStatus = document.querySelector('#send-status')
 const sendTxLink = document.querySelector('#send-tx-link')
+const sendCard = document.querySelector('#send-card')
+const sendQuickAction = document.querySelector('#send-quick-action')
+const receiveQuickAction = document.querySelector('#receive-quick-action')
 
 const dashboard = isSupabaseConfigured ? createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY) : null
 let client
@@ -90,6 +101,7 @@ const getClient = () => {
           activeConnectionMethod = ''
           updateSendAvailability()
           connectedArea.hidden = true
+          connectPanel.hidden = false
           connectLabel.textContent = 'Wallet verbinden'
           showError('Die Wallet hat die Verbindung beendet.')
         })
@@ -153,6 +165,14 @@ const formatEthBalance = value => {
 
 const loadBalance = async () => {
   if (!balanceAmount || !currentAddress || !currentChainId) return
+  if (currentChainId !== 'eip155:1') {
+    balanceAmount.textContent = 'Nur Ethereum Mainnet'
+    assetAmount.textContent = 'Nur Mainnet'
+    balanceNetwork.textContent = chainName(currentChainId)
+    balanceStatus.textContent = 'Diese Übersicht liest den nativen ETH-Bestand nur auf Ethereum Mainnet.'
+    balanceRefresh.disabled = true
+    return
+  }
   balanceRefresh.disabled = true
   balanceAmount.textContent = 'Wird geladen …'
   balanceNetwork.textContent = chainName(currentChainId)
@@ -178,10 +198,13 @@ const loadBalance = async () => {
     } else {
       throw new Error('Keine aktive Wallet-Verbindung.')
     }
-    balanceAmount.textContent = formatEthBalance(value)
+    const formattedBalance = formatEthBalance(value)
+    balanceAmount.textContent = formattedBalance
+    assetAmount.textContent = formattedBalance
     balanceStatus.textContent = `${chainName(currentChainId)} · Gerade aktualisiert · Nur lesend, ohne Signatur.`
   } catch {
     balanceAmount.textContent = 'Nicht verfügbar'
+    assetAmount.textContent = 'Nicht verfügbar'
     balanceStatus.textContent = 'Die Wallet hat die Guthabenabfrage nicht beantwortet. Prüfe die Wallet-Verbindung und aktualisiere erneut.'
   } finally {
     balanceRefresh.disabled = false
@@ -330,8 +353,19 @@ const showConnected = async (address, chainId, method) => {
   currentChainId = normalizedChainId(chainId)
   activeConnectionMethod = method
   accountEl.textContent = address
+  receiveAddress.textContent = address
+  activityLink.href = `https://etherscan.io/address/${address}`
+  receiveStatus.textContent = 'QR-Code für die öffentliche Adresse auf Ethereum Mainnet.'
+  try {
+    receiveQr.src = await QRCode.toDataURL(address, { width: 440, margin: 1, errorCorrectionLevel: 'Q' })
+  } catch {
+    receiveStatus.textContent = 'QR-Code konnte nicht erstellt werden. Du kannst die Adresse unten kopieren.'
+  }
   connectedStatus.textContent = `${method === 'injected' ? 'Trust Wallet' : 'WalletConnect'} · ${chainName(chainId)}`
+  connectPanel.hidden = true
   connectedArea.hidden = false
+  sendCard.hidden = true
+  receiveCard.hidden = true
   qrArea.hidden = true
   isConnected = true
   connectLabel.textContent = 'Wallet verbunden'
@@ -361,6 +395,7 @@ const connectWithTrustExtension = async provider => {
         isConnected = false
         currentAddress = ''
         connectedArea.hidden = true
+        connectPanel.hidden = false
         connectLabel.textContent = 'Erneut verbinden'
         showError('Die Wallet hat die Kontofreigabe zurückgezogen.')
         return
@@ -449,6 +484,25 @@ connectBtn.addEventListener('click', async () => {
 
 balanceRefresh.addEventListener('click', loadBalance)
 sendButton.addEventListener('click', sendEth)
+sendQuickAction.addEventListener('click', () => {
+  receiveCard.hidden = true
+  sendCard.hidden = false
+  sendCard.scrollIntoView({ behavior: 'smooth', block: 'start' })
+})
+receiveQuickAction.addEventListener('click', () => {
+  sendCard.hidden = true
+  receiveCard.hidden = false
+  receiveCard.scrollIntoView({ behavior: 'smooth', block: 'start' })
+})
+copyAddressButton.addEventListener('click', async () => {
+  if (!currentAddress) return
+  try {
+    await navigator.clipboard.writeText(currentAddress)
+    receiveStatus.textContent = 'Öffentliche Wallet-Adresse kopiert.'
+  } catch {
+    receiveStatus.textContent = 'Kopieren nicht möglich. Markiere die Adresse und kopiere sie manuell.'
+  }
+})
 
 copyBtn.addEventListener('click', async () => {
   if (!uri) return
@@ -479,6 +533,12 @@ disconnectBtn.addEventListener('click', async () => {
     balanceNetwork.textContent = 'Nicht verbunden'
     balanceStatus.textContent = 'Verbinde deine Wallet, um dein Guthaben zu sehen.'
     connectedArea.hidden = true
+    connectPanel.hidden = false
+    sendCard.hidden = true
+    receiveCard.hidden = true
+    receiveQr.removeAttribute('src')
+    receiveAddress.textContent = '—'
+    activityLink.removeAttribute('href')
     qrArea.hidden = true
     resetQr()
     connectLabel.textContent = 'Wallet verbinden'
